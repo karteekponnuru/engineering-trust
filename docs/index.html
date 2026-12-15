@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering Trust · Karteek Ponnuru</title>
+<meta name="description" content="Karteek Ponnuru on building and scaling secure AI products, access governance and research into misinformation in e-commerce.">
+<meta property="og:title" content="Engineering Trust · Karteek Ponnuru">
+<meta property="og:description" content="590 alerts. How many are real? Run the interactive ScanOps experiment by Karteek Ponnuru.">
+<style>
+:root{--ink:#101a30;--soft:#aebcd2;--mint:#84f5cb;--coral:#ff937e;--paper:#f7f6ee;--line:#34435e;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.55 system-ui,sans-serif}main,header,footer,.wrap{width:min(1130px,90%);margin:auto}a{color:inherit;text-underline-offset:5px}a:hover{color:var(--mint)}button,input{font:inherit;cursor:pointer;accent-color:var(--mint)}button,.cta{background:var(--mint);color:var(--ink);border:0;border-radius:9px;padding:13px 21px;font-weight:750;text-decoration:none;display:inline-block}button:hover,.cta:hover{background:white;color:var(--ink);transform:translateY(-2px)}:focus-visible{outline:3px solid #d5a1ff;outline-offset:4px}.row,header,nav,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:16px}header{padding:23px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;letter-spacing:-1px;font-weight:800;font-size:21px;text-decoration:none}.brand svg{width:32px}nav{gap:28px;font-size:15px}nav a{text-decoration:none}
+.hero,.grid,.bio{display:grid;grid-template-columns:1.05fr 1fr;gap:5%;align-items:center}.hero{padding:64px 0 74px}.tag{font:700 12px/1.6 var(--mono);letter-spacing:1.65px;color:var(--mint);text-transform:uppercase}h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.06em;line-height:1.02}h1{font-size:clamp(58px,7vw,96px);margin:16px 0 22px}em{font-family:Georgia,serif;color:var(--mint);font-weight:400}p{color:#c0cde0;max-width:58ch}.hero p{font-size:19px;max-width:43ch}.actions{justify-content:flex-start;margin-top:28px;flex-wrap:wrap}.link{font-size:15px}
+.game{background:#1b2947;border:1px solid #435379;box-shadow:0 12px 0 #091125;border-radius:21px;overflow:hidden;position:relative}.screen{background:radial-gradient(ellipse at 50% 70%,#334979,#151d3b 75%);position:relative}.screen:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0001 0 1px,transparent 1px 4px)}canvas{width:100%;display:block;image-rendering:pixelated}.game .row{padding:12px 20px;font:700 12px var(--mono);letter-spacing:1px}.game .tag{color:#ffdc80}.quiz{padding:16px 21px 22px}.quiz h3{font-size:19px;letter-spacing:-.5px}.quiz p{font-size:14px;margin-top:4px}.choices{display:flex;gap:8px;margin-top:14px}.choices button{flex:1;background:#283b60;color:white;border:1px solid #526789;padding:10px 2px}.choices button:hover,.choices button[aria-pressed=true]{background:#ffda80;color:var(--ink)}#answer{color:var(--mint)}
+article{background:var(--paper);color:var(--ink);padding:64px 0}article .tag,.bio .tag{color:#146656}article p{color:#415067}h2{font-size:clamp(37px,4.7vw,64px);margin:14px 0 18px}article .row{flex-wrap:wrap}.grid{align-items:stretch;margin:32px 0 22px;grid-template-columns:.85fr 1.15fr;gap:22px}.controls,.results{border-radius:18px;padding:clamp(18px,3vw,32px)}.controls{background:white;border:1px solid #dbdfdf}.controls h3,.results h3{font-size:22px;letter-spacing:-.8px}.plain{padding:6px 10px;background:#e9eff6;font-size:14px}.plain:hover{background:#cde1ff}label{display:block;font-size:15px;font-weight:650;margin:18px 0 0}output{font:700 17px var(--mono);color:#16604d;float:right}input{width:100%;margin:10px 0 0;accent-color:#137961}small{font-size:13px;color:#52627a;display:block}.results{background:var(--ink);color:white}.results p{color:#c6d3e8}.results .tag{color:var(--mint)}.results strong{font-size:clamp(42px,5vw,60px);letter-spacing:-3px;line-height:1.3}.bar{height:22px;display:flex;border-radius:5px;overflow:hidden;background:#354361;margin:18px 0 10px}.bar i{background:var(--mint);transition:width .25s}.bar i+i{background:repeating-linear-gradient(115deg,#ff937e 0 6px,#ffb3a1 6px 9px)}.results .row{font:14px var(--mono)}#true{color:var(--mint)}#false{color:var(--coral)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:23px 0}.stats div{border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:#b4c3d9}.stats b{display:block;font-size:24px;color:white}.results p{font-size:15px}.note{border-left:4px solid #1e896c;padding:4px 0 4px 20px;margin:32px 0}.note p,details p{max-width:80ch;margin-top:10px}details{border-top:1px solid #c8d1cd;padding:17px 0}summary{cursor:pointer;font-weight:700}.bio{padding:68px 0;grid-template-columns:2fr 3fr}.bio .tag{color:var(--mint)}.bio p+p{margin-top:14px}footer{border-top:1px solid var(--line);padding:22px 0 32px;font-size:13px;color:var(--soft)}.controls .plain{margin-top:12px}.controls .row button{margin:0}#copy{font-size:14px}.wrap a:hover{color:#146656}
+@media(max-width:810px){.hero,.bio,.grid{grid-template-columns:1fr;gap:28px}.hero{padding:34px 0 45px}.hero p{font-size:17px}.game{max-width:540px;width:100%;justify-self:center}nav{gap:14px;font-size:14px}.brand{font-size:17px;gap:6px}.brand svg{width:24px}header{padding:16px 0}.hero h1{font-size:clamp(50px,12vw,78px);margin:9px 0 14px}.actions{margin-top:18px}.cta{font-size:15px;padding:12px 15px}nav a:last-child{display:none}article,.bio{padding:40px 0}.grid{gap:14px}.game .row{font-size:10px;padding:11px 14px}.quiz{padding:14px}.results .row{gap:8px;font-size:12px}.controls,.results{min-width:0}footer{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+h1{font-size:clamp(46px,6.6vw,86px)}.hero{grid-template-columns:1.1fr 1fr}.game{transform:rotate(1deg)}.game h3{font-size:23px}.series{padding:32px 0;border-top:1px solid #c8d1cd}.series h2{font-size:clamp(40px,5vw,68px)}.series p{margin-bottom:20px}.entry{display:flex;gap:16px;padding:22px;align-items:center;justify-content:space-between;background:#142342;color:white;border-radius:14px;text-decoration:none}.entry:hover{background:#24406c!important;color:white!important}.entry span{color:#84f5cb;font:14px monospace}summary{font-size:17px}.series details p{margin-top:16px}.bio h2{font-size:clamp(36px,4vw,50px)}@media(max-width:810px){.hero{grid-template-columns:1fr}.entry{align-items:start;flex-direction:column}.game{transform:none}}.profile{border-top:1px solid var(--line);padding:44px 0 56px}.profile h2{font-size:clamp(34px,4vw,52px)}.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:32px 0}.profile p{margin-top:10px;font-size:16px}.research{padding:25px;background:#1b2947;border-radius:16px}.research h3{margin-top:8px}.research p{max-width:85ch}@media(max-width:810px){.columns{grid-template-columns:1fr;gap:22px}} </style></head>
+<body id="top">
+<header><a href="#top" class="brand"><svg viewBox="0 0 32 34" aria-hidden="true"><path fill="#84f5cb" d="M1 6 16 0l15 6v15L16 34 1 21z"/><path fill="#101a30" d="M8 10h16v4H13v2h8v4h-8v2h9l-6 5-8-7z"/></svg>Engineering Trust</a><nav><a href="#work">Work</a><a href="#about">About</a><a href="https://github.com/karteekponnuru">GitHub ↗</a></nav></header>
+<main><section class="hero"><div><div class="tag">Security · Product · Research</div><h1>Karteek<br><em>Ponnuru.</em></h1><p>I lead product development and AI security initiatives as a Technical Program Manager at Amazon. I help people without a software engineering background take AI products from an idea to a safe launch and scale them as adoption grows.</p><div class="actions"><a class="cta" href="#about">What I do ↓</a><a href="#work">Explore the labs</a></div></div>
+<div class="game"><div class="row"><span class="tag">Engineering Trust</span> FIELD NOTES</div><div class="screen"><canvas width="280" height="107" aria-label="Animated scanner sorting alerts"></canvas></div><div class="quiz"><h3>What would you ship?</h3><p>Engineering Trust is my collection of security product decisions. Each post gives you a working example to test before you read my call.</p><div class="actions"><a class="cta" href="accuracy.html">Play the first case →</a></div></div></div></section>
+<section id="about" class="profile"><div class="tag">How I work</div><h2>From the first design to rollout.</h2>
+<div class="columns"><div><h3>Product design</h3><p>I start with the person doing the work. Which part of their workflow should AI handle, and which decisions should stay with them?</p></div>
+<div><h3>AI security</h3><p>I help builders turn security requirements into product choices. What data does the tool need? What can it change? When should it ask for approval?</p></div>
+<div><h3>Scaling adoption</h3><p>I look at what happens when a pilot reaches more teams. Who owns exceptions, how much work does each review create, and how will we know a control is working?</p></div></div>
+<div class="research"><div class="tag">PhD research · Analytics</div><h3>How does misinformation affect e-commerce?</h3><p>I’m pursuing a PhD in Analytics, using text mining to study how misleading claims affect e-commerce operations. A question that connects my research and product work is how to tell which signals deserve a human review.</p></div></section></main>
+<article id="work"><div class="wrap"><div class="tag">Independent publication</div><h2>Engineering Trust</h2><p style="margin-bottom:32px">I use fictional scenarios to explore decisions about security, product design and scale. Start with the interactive ScanOps case or explore my approach to each topic below.</p>
+<div class="series" id="scanops"><div class="tag">01 / Security tooling</div><h2>ScanOps</h2><p>How much work does a security scanner create for the team using it? Change the assumptions and decide whether the scanner should block a release.</p><a class="entry" href="accuracy.html"><b>The 95% accuracy paradox</b><span>Quiz + interactive lab ↗</span></a></div>
+<div class="series"><div class="tag">02 / Access governance</div><h2>AccessOps</h2><p>How do you remove permissions without interrupting the work people need to do?</p><details><summary>My approach</summary><p>I’d start with an access review in shadow mode. Compare proposed removals with actual work, including infrequent tasks like quarter-end reporting. Track which removals would have interrupted a legitimate task.</p></details></div>
+<div class="series"><div class="tag">03 / AI security</div><h2>Agent Passport</h2><p>When a person asks an agent to investigate a refund, what authority should travel with that request?</p><details><summary>My approach</summary><p>I’d give the agent read access to the order for the duration of the investigation. Issuing a refund would require a separate grant tied to that order and amount.</p></details></div>
+<div class="series"><div class="tag">04 / Evaluation & governance</div><h2>AI safety</h2><p>How do we know whether a guardrail works equally well across languages?</p><details><summary>My approach</summary><p>I’d compare matched examples across languages and inspect both missed harms and blocked legitimate requests. A single average can hide where a product fails its users.</p></details></div></div></article>
+<footer><span>© Karteek Ponnuru · Views are my own.</span><a href="#top">Back to top ↑</a></footer>
+<script>let win=false;const ctx=document.querySelector('canvas').getContext('2d');
+function box(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+const robot=[
+'       yy       ',
+'       yy       ',
+'       bb       ',
+'   wwwwwwwwww   ',
+'  wwllllllllww  ',
+' bwwddddddddwwb ',
+' bwd dmddmd dwb ',
+' bwd dmddmd dwb ',
+' bwwddddddddwwb ',
+'  llwwwwwwwwll  ',
+'     bwwwwb     ',
+'   wblbmmblbw   ',
+'   lb bbbb bl   ',
+'     ll  ll     '];
+const colors={y:'#ffdc80',m:'#84f5cb',b:'#5276e8',w:'#fff7e8',d:'#0b1732',l:'#b3c7ff'};
+function paint(t){
+ ctx.clearRect(0,0,280,107);
+ for(let i=0;i<42;i++)box((i*59)%280,(i*43)%82,i%5?1:2,1,i%3?'#849acf':'#ffdc80');
+ box(0,88,280,19,'#0b1633');box(0,88,280,2,'#597ab0');
+ for(let i=0;i<15;i++)box((20*i+t*0.025)%300-20,95,13,4,'#304266');
+ for(let j=0;j<6;j++){
+ let x=(j*54+t*.025)%324-32;
+ box(x,67,24,21,'#101a30');box(x+2,69,20,17,x>140||win?'#84f5cb':'#ff937e');
+ box(x+11,72,3,6,'#14223c');box(x+11,80,3,3,'#14223c')}
+ box(109,46,62,41,'#84f5cb21');box(104,66+Math.sin(t/350)*17,72,2,'#84f5cb');
+ robot.forEach((s,y)=>[...s].forEach((p,x)=>{if(colors[p])box(108+x*4,5+y*4+Math.sin(t/400)*3,4,4,colors[p])}));
+ if(win)for(let j=0;j<24;j++)box((j*83)%280,(j*17+t*.04)%80,3,3,j%2?'#ffda80':'#84f5cb');
+}
+function tick(t){paint(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(tick)}tick(0);
+</script></body></html>
