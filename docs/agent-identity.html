@@ -4,60 +4,57 @@
 <meta name=description content="A design proposal for moving a personal AI agent between providers without copying its authority.">
 <style>
 *{box-sizing:border-box}body{background:#fff6e3;color:#11272a;margin:auto;width:min(94%,1080px);font:18px/1.6 system-ui,sans-serif}header,footer{display:flex;justify-content:space-between;padding:18px 0;border-bottom:3px solid;font-weight:bold;font-size:15px}a{color:#00665d;text-underline-offset:4px}h1,h2{letter-spacing:-.055em;line-height:1.04}h1{font-size:clamp(43px,7vw,88px);margin:12px 0 25px;font-style:italic}h2{font-size:clamp(30px,4vw,44px);margin:44px 0 15px}em{color:#00726b}small{display:block;color:#00635e;font: bold 14px monospace;margin-top:32px}img{display:block;width:100%;border:3px solid;box-shadow:5px 5px}article{max-width:760px;margin:auto;padding:20px 5px}figure{margin:28px 0;background:#103437;color:white;padding:clamp(14px,3vw,30px);box-shadow:6px 6px #e45c22}figcaption{font:bold 14px monospace;color:#95e2d0}button{background:#fffbef;color:#11272a;padding:10px;border:2px solid #11272a;font-weight:bold;font-size:15px;cursor:pointer}button[aria-pressed=true]{background:#ffab71}nav{display:flex;flex-wrap:wrap;margin:20px 0}.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;text-align:center}.node{border:1px solid #8dcac0;padding:15px 5px;font-size:15px}.node b{display:block;color:#98e5d1}.line{color:#ffab71}#decision{font-weight:bold;color:#ffd194}#trace{font-size:16px}details{border-top:1px solid;padding:12px 0}summary{cursor:pointer;font-weight:bold}pre{padding:12px;background:#11272a;color:white;font-size:14px;overflow:auto}footer{border-top:2px solid;border-bottom:0} @media(max-width:650px){.flow{grid-template-columns:1fr;gap:4px}.line{transform:rotate(90deg)}body{font-size:16px}.node{padding:7px}button{flex:1}}@media(prefers-reduced-motion:no-preference){.go{animation:mark .5s ease-out}@keyframes mark{from{background:#a94b26}to{background:transparent}}}
-article{font:clamp(18px,2vw,21px)/1.68 Georgia,serif;max-width:720px}article h2,figure,details,aside{font-family:system-ui,sans-serif}article h2{font-size:clamp(28px,4vw,37px)}aside{background:#fffdf4;border:2px solid;padding:20px;box-shadow:5px 5px #08746d;font-size:17px}aside p{margin:8px 0}blockquote{margin:28px 0;padding-left:20px;border-left:5px solid #e45c22;font-size:1.15em}details,figure{font-size:16px}#trace{min-height:5em}button:focus-visible{outline:3px solid #ffce79;outline-offset:2px}nav{gap:5px}details a{overflow-wrap:anywhere}</style>
+article{font:clamp(18px,2vw,21px)/1.68 Georgia,serif;max-width:720px}article h2,figure,details,aside{font-family:system-ui,sans-serif}article h2{font-size:clamp(28px,4vw,37px)}aside{background:#fffdf4;border:2px solid;padding:20px;box-shadow:5px 5px #08746d;font-size:17px}aside p{margin:8px 0}blockquote{margin:28px 0;padding-left:20px;border-left:5px solid #e45c22;font-size:1.15em}details,figure{font-size:16px}#trace{min-height:5em}button:focus-visible{outline:3px solid #ffce79;outline-offset:2px}nav{gap:5px}details a{overflow-wrap:anywhere}details{padding:18px 0}hr{margin:40px 0 0;border:0}article>p{margin:1.15em 0}</style>
 <header><a href="./">← Engineering Trust</a>Karteek Ponnuru</header>
 <small>AI AGENT SECURITY / 01 · DESIGN PROPOSAL</small>
 <h1>Two agents, one booking.<br><em>Who can act for me?</em></h1>
 <img src="airport.webp" alt="Karteek at the airport in a burgundy shirt, facing two identical AI assistants each offering a ticket.">
 <article>
-<p>Suppose I give my travel assistant, Atlas, a standing instruction.</p>
-<blockquote>“Book me one nonstop flight from Hyderabad to Delhi for Friday morning if the fare drops below ₹6,000.”</blockquote>
-<p>On Wednesday, I switch to a different AI provider. I import my conversations and travel preferences. When I open the new app, Atlas remembers the flight, my budget and even my preference for an aisle seat.</p>
-<p>There’s one thing I can’t tell from the chat history. <strong>Who’s watching the fare now?</strong></p>
-<p>The old provider could still be running the scheduled task. The new one might have imported only the conversation. Or I might have clicked “resume” in the new app, assuming that would cancel the old job.</p>
-<p>That last case is the one I’d design for. I can quite reasonably believe I’ve moved one assistant while two separate services believe I’ve asked them to book a ticket.</p>
-
-<h2>What should “Move Atlas” mean?</h2>
-<p>For a first release, I’d let the new Atlas pick up the fare search immediately. I’d ask for a fresh decision before it could spend money. And I’d show the status of the old task on the same screen.</p>
-<aside><b>Hyderabad → Delhi · Friday morning</b>
-<p>Fare tracking is active here. Your previous provider hasn’t confirmed whether it already placed a booking.</p>
-<p><strong>Automatic purchase paused.</strong> We’ll check the booking status before asking you to resume.</p></aside>
-<p>That last sentence is a product commitment. I can only put it on screen if the service has a way to check. If the two providers have no shared booking record, I’d offer a copy of the itinerary and tell the traveller what they still need to confirm with the old provider.</p>
-
-<h2>How I’d handle the handover</h2>
-<p>For this design, assume both versions of Atlas use the same travel service. That service is where I’d enforce the handover. It can reject a purchase from the old app even if the scheduled job keeps running.</p>
-<p>I’d keep one identifier for Atlas so the traveller can follow its history. Each installation gets a separate credential. The travel service keeps a record of which installation the owner has selected to make purchases. Every switch advances the version of that record.</p>
-<p>When I move from A to B, the service retires A’s authority. B can prove it’s the new installation, but the approval for Friday’s flight still names A. That’s why the first purchase request from B waits for review.</p>
-<figure><figcaption>01 / How the owner moves Atlas</figcaption>
-<div class="flow" style="margin:18px 0 28px"><div class="node">Owner<b>Selects B</b></div><span class="line">→</span><div class="node">Travel service<b>Retires A</b></div><span class="line">→</span><div class="node">Trip approval<b>Needs renewal</b></div></div>
-<figcaption>02 / How the service handles each request</figcaption>
-<nav id="modes" aria-label="Booking scenarios"></nav><div class="flow" id="flow"><div class="node">Request from<b id="caller"></b></div><span class="line">→</span><div class="node">Active record<b id="active"></b></div><span class="line">→</span><div class="node">Decision<b id="decision"></b></div></div>
-<p id="trace" aria-live="polite"></p></figure>
-
-<h2>The booking that went through at 8:59</h2>
-<p>Here’s where my first design falls short. Imagine the airline accepted A’s booking at 8:59, but the confirmation never reached Atlas. At 9:00, I move to B. At 9:01, I approve the same trip again.</p>
-<p>Both purchases could pass the permission check. A had permission at 8:59. B has it now.</p>
-<p>So I’d give the original instruction a booking request ID that survives the move. The travel service would check the active installation and claim that ID in one transaction before contacting the airline. If B finds a confirmed booking, it shows me the ticket. If A’s request is still unresolved, B waits while the service checks with the airline.</p>
-<p>The ID belongs to the instruction, rather than the route. If I later book a second seat for a family member, that’s a separate purchase.</p>
-<p>Waiting could cost me the ₹6,000 fare. I’d accept that trade-off for an automatic purchase. I’d also show the unresolved booking clearly enough that I don’t accidentally buy the same ticket myself.</p>
-
-<h2>What I’d measure before launch</h2>
-<p>I’d start by comparing two handovers. One asks travellers to approve every pending task again. The other resumes searches and asks only about purchases. I’d measure how many people can correctly identify which app can spend their money, how often they have to intervene and how many fares expire while they wait.</p>
-<p>I’d test delayed confirmations separately. My release criterion would be simple to observe: when the first booking is unresolved, the second installation must never submit another purchase for that instruction.</p>
-
-<h2>Where the prototype stops</h2>
-<p>I built a small Python model of the permission check. It covers the switch from A to B. The 8:59 booking race still needs a booking ledger and a test airline service.</p>
-<p>All 16 scripted cases matched their expected decisions. One of those results shows a limitation of the design. In that case, a copy that presents exactly the same trusted evidence as the original gets through. The model assumes another system has already verified the caller. It cannot establish whether that evidence really came from a unique installation.</p>
-<details open><summary>Code and decision records</summary>
-<p><a href="continuity.py" download>Download the Python model</a> · <a href="traces.json" download>Download the 16 cases</a></p>
+<p>I’m flying from Hyderabad to Delhi on Friday. The morning flights are expensive, so I give my AI assistant, Atlas, one instruction.</p>
+<blockquote>“If a nonstop flight drops below ₹6,000, book me a seat.”</blockquote>
+<p>On Wednesday, I switch to a new app and import my Atlas conversations. The first thing I see is my request about Friday’s flight. Underneath it is a button that says <strong>Resume</strong>.</p>
+<p>I’d probably tap it. I’d assume the new app would pick up where the old one left off.</p>
+<p>But all I’ve moved so far is the conversation. The old app is still checking fares, and it still has my permission to buy a ticket.</p>
+<h2>What happens when the fare drops?</h2>
+<p>At 8:59 that morning, the old app finds a seat for ₹5,800. It sends the booking request. The airline issues the ticket, but the confirmation never reaches the app.</p>
+<p>At 9:00, I tap Resume in the new app. It finds the same fare and asks if it can book. I haven’t seen a confirmation, so I say yes.</p>
+<p>Now I could pay twice. I authorised both apps to make a purchase, but I only ever wanted one seat.</p>
+<h2>I’d change what Resume does</h2>
+<p>My first instinct was to revoke the old app’s permission as soon as I switched. That would stop it from buying a ticket at 9:01. It wouldn’t tell me what happened at 8:59.</p>
+<p>So I’d let the new app keep watching fares while it checks whether the old app already bought the ticket. Here’s what I’d want to see when I tap Resume.</p>
+<aside><b>Hyderabad → Delhi · Friday morning</b><p>Your previous app tried to book a seat at 8:59. We’re checking with the airline. We won’t buy another ticket while we wait.</p></aside>
+<p>In this case, the airline confirms the booking and the new app shows me my ticket. I never get a second approval prompt.</p>
+<p>If the airline confirms the booking failed, the new app can ask me to approve a purchase at the current fare. If the airline can’t give us an answer, I’d keep automatic booking paused. I might lose the fare, but I’d rather make that choice myself than discover a second charge later.</p>
+<h2>What has to happen behind the scenes</h2>
+<p>For this to work, both apps need access to the same booking record. I’d give my original request a reference number and keep it unchanged when I switch apps. A separate request for a second passenger would get its own number.</p>
+<p>The travel service would use that record to answer two questions.</p>
+<p><strong>Who can book now?</strong> Once I confirm the move, the service stops accepting purchases from the old app. The new app needs my approval before it can spend money.</p>
+<p><strong>Has anyone already tried to book this seat?</strong> Before contacting the airline, the service marks the request as pending. Both apps can see that status, even if the airline’s reply gets lost.</p>
+<p>Some providers won’t share that information. In that case, I’d label the button <strong>Import itinerary</strong> and tell the traveller to check the old booking before starting another one.</p>
+<p>That’s the distinction I’d want the product to make clear. Remembering my trip is easy to demonstrate. Taking responsibility for an unfinished booking is a much bigger promise.</p>
+<hr>
+<details><summary>Design diagram · Who can book now?</summary>
+<p>Each installation has its own credential. The travel service records which installation I selected and updates that record when I move. The examples below show the permission check only.</p>
+<figure><figcaption>Owner confirms a move</figcaption>
+<div class="flow" style="margin:18px 0 28px"><div class="node">Owner<b>Selects new app</b></div><span class="line">→</span><div class="node">Travel service<b>Retires old app</b></div><span class="line">→</span><div class="node">New app<b>Needs approval</b></div></div>
+<figcaption>Purchase permission by scenario</figcaption>
+<nav id="modes" aria-label="Booking scenarios"></nav>
+<div class="flow" id="flow"><div class="node">Request from<b id="caller"></b></div><span class="line">→</span><div class="node">Active app<b id="active"></b></div><span class="line">→</span><div class="node">Decision<b id="decision"></b></div></div><p id="trace" aria-live="polite"></p></figure>
+<p>In the proposed system, checking the active app and reserving the request number must happen in one transaction. Otherwise two requests could both see an empty record and proceed. An unresolved reservation stays pending until the travel service checks with the airline.</p></details>
+<details><summary>What I’d test before launch</summary>
+<p>I’d interrupt the airline response at 8:59, switch apps and retry the purchase. I’d expect the airline to receive exactly one booking request. I’d also test a confirmed failure to make sure the traveller can still buy a ticket.</p>
+<p>Then I’d compare the two button designs. Can travellers tell which app is tracking fares, whether they already have a ticket and who can spend their money? I’d track duplicate purchases, avoidable prompts and fares lost while waiting.</p></details>
+<details><summary>Python prototype and 16 test cases</summary>
+<p>The prototype answers the first question only. It checks permission. It has no shared booking record or airline integration, so it cannot prevent the duplicate purchase in the story.</p>
+<p>All 16 scripted cases matched their expected outcomes. One exposes a limitation. If a copy presents exactly the same trusted evidence as the original, the model accepts it. It assumes a separate system has verified the caller.</p>
+<p><a href="continuity.py" download>Download the Python model</a> · <a href="traces.json" download>Download the test cases</a></p>
 <pre>python3 continuity.py
 python3 continuity.py --test</pre>
-<p>Python 3.10 or later, standard library only. The model checks task identity, action, expiry, revocation and installation state. It doesn’t check fares or itineraries, verify cryptographic proofs or place bookings. The diagram illustrates selected cases.</p></details>
-<details><summary>Why the model also pauses on upgrades</summary><p>The prototype ties approval to the entire recorded configuration. Even routine key rotation triggers review. That’s a conservative baseline. I’d test whether a verified key rotation can preserve existing approvals before asking travellers to confirm a trip every time the provider performs maintenance.</p></details>
+<p>Python 3.10 or later. The sample data uses A for the old app, B for the new one and C for a separate copy. A change to the model, memory version or key triggers review. I’d evaluate routine upgrades separately to avoid unnecessary prompts.</p></details>
 <details><summary>Design references</summary><p><a href="https://www.w3.org/TR/did-core/">W3C DID Core</a> separates identifiers from verification methods. <a href="https://www.rfc-editor.org/rfc/rfc8693.html">RFC 8693</a> describes delegation and token exchange. The handover policy is my proposal. The example implements neither standard.</p></details>
 <p><a href="./#theme-1">← Engineering Trust</a></p></article><footer><a href="./#theme-1">← Portfolio</a>© Karteek Ponnuru</footer>
 <script>
-const rows=[['Before the move','A','A · v1','Allow','A holds the original approval for this trip.'],['After the move','B','B · v2','Review','B is active. The old approval still names A, so B cannot buy the ticket yet.'],['Old job retries','A','B · v2','Deny','A’s scheduled job is still running. The travel service rejects it because B has taken over.'],['After renewal','B','B · v2','Allow','B now has approval. The service still needs to check whether A already booked the flight.'],['Separate copy','C','A · v1','Deny','In this alternative scenario, the owner copied Atlas to C without transferring authority. A remains active.']];
+const rows=[['Before moving','Old app','Old app','Allow','The original approval still applies.'],['After moving','New app','New app','Review','The new app needs its own approval to buy a ticket.'],['Old app retries','Old app','New app','Deny','The old app can no longer spend money.'],['After approval','New app','New app','Allow','Permission is valid. The booking record still needs to be checked.'],['Copy only','Separate copy','Old app','Deny','In this alternative scenario, only the conversation was copied. The old app remains active.']];
 const el=id=>document.getElementById(id);
-rows.forEach(([label,...values],i)=>{let b=document.createElement('button');b.setAttribute('aria-pressed','false');b.textContent=label;el('modes').append(b);b.onclick=()=>{[...el('modes').children].forEach(x=>x.setAttribute('aria-pressed',x===b));['caller','active','decision','trace'].forEach((key,j)=>el(key).textContent=values[j]);el('flow').classList.remove('go');void el('flow').offsetWidth;el('flow').classList.add('go')};if(i===1)b.click()});el('modes').lastChild.setAttribute('aria-pressed','false');
+rows.forEach(([label,...values],i)=>{let b=document.createElement('button');b.setAttribute('aria-pressed','false');b.textContent=label;el('modes').append(b);b.onclick=()=>{[...el('modes').children].forEach(x=>x.setAttribute('aria-pressed',x===b));['caller','active','decision','trace'].forEach((key,j)=>el(key).textContent=values[j]);el('flow').classList.remove('go');void el('flow').offsetWidth;el('flow').classList.add('go')};if(i===0)b.click()});el('modes').lastChild.setAttribute('aria-pressed','false');
 </script></html>
