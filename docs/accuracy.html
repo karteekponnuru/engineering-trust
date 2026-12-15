@@ -3,105 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The 95% accuracy paradox · Engineering Trust</title>
-<meta name="description" content="Hands-on security product decisions with Karteek Ponnuru. Can a scanner be 95% accurate when 84% of its alerts are false alarms?">
-<meta property="og:title" content="The 95% accuracy paradox · Engineering Trust">
+<title>What earns the right to block a release? · Karteek Ponnuru</title>
+<meta name="description" content="Karteek Ponnuru on building and scaling secure AI products, access governance and research into misinformation in e-commerce.">
+<meta property="og:title" content="What earns the right to block a release? · Karteek Ponnuru">
 <meta property="og:description" content="590 alerts. How many are real? Run the interactive ScanOps experiment by Karteek Ponnuru.">
 <style>
 :root{--ink:#101a30;--soft:#aebcd2;--mint:#84f5cb;--coral:#ff937e;--paper:#f7f6ee;--line:#34435e;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.55 system-ui,sans-serif}main,header,footer,.wrap{width:min(1130px,90%);margin:auto}a{color:inherit;text-underline-offset:5px}a:hover{color:var(--mint)}button,input{font:inherit;cursor:pointer;accent-color:var(--mint)}button,.cta{background:var(--mint);color:var(--ink);border:0;border-radius:9px;padding:13px 21px;font-weight:750;text-decoration:none;display:inline-block}button:hover,.cta:hover{background:white;color:var(--ink);transform:translateY(-2px)}:focus-visible{outline:3px solid #d5a1ff;outline-offset:4px}.row,header,nav,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:16px}header{padding:23px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;letter-spacing:-1px;font-weight:800;font-size:21px;text-decoration:none}.brand svg{width:32px}nav{gap:28px;font-size:15px}nav a{text-decoration:none}
 .hero,.grid,.bio{display:grid;grid-template-columns:1.05fr 1fr;gap:5%;align-items:center}.hero{padding:64px 0 74px}.tag{font:700 12px/1.6 var(--mono);letter-spacing:1.65px;color:var(--mint);text-transform:uppercase}h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.06em;line-height:1.02}h1{font-size:clamp(58px,7vw,96px);margin:16px 0 22px}em{font-family:Georgia,serif;color:var(--mint);font-weight:400}p{color:#c0cde0;max-width:58ch}.hero p{font-size:19px;max-width:43ch}.actions{justify-content:flex-start;margin-top:28px;flex-wrap:wrap}.link{font-size:15px}
-.game{background:#1b2947;border:1px solid #435379;box-shadow:0 12px 0 #091125;border-radius:21px;overflow:hidden;position:relative}.screen{background:radial-gradient(ellipse at 50% 70%,#334979,#151d3b 75%);position:relative}.screen:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0001 0 1px,transparent 1px 4px)}canvas{width:100%;display:block;image-rendering:pixelated}.game .row{padding:12px 20px;font:700 12px var(--mono);letter-spacing:1px}.game .tag{color:#ffdc80}.quiz{padding:16px 21px 22px}.quiz h3{font-size:19px;letter-spacing:-.5px}.quiz p{font-size:14px;margin-top:4px}.choices{display:flex;gap:8px;margin-top:14px}.choices button{flex:1;background:#283b60;color:white;border:1px solid #526789;padding:10px 2px}.choices button:hover,.choices button[aria-pressed=true]{background:#ffda80;color:var(--ink)}#answer{color:var(--mint)}
 article{background:var(--paper);color:var(--ink);padding:64px 0}article .tag,.bio .tag{color:#146656}article p{color:#415067}h2{font-size:clamp(37px,4.7vw,64px);margin:14px 0 18px}article .row{flex-wrap:wrap}.grid{align-items:stretch;margin:32px 0 22px;grid-template-columns:.85fr 1.15fr;gap:22px}.controls,.results{border-radius:18px;padding:clamp(18px,3vw,32px)}.controls{background:white;border:1px solid #dbdfdf}.controls h3,.results h3{font-size:22px;letter-spacing:-.8px}.plain{padding:6px 10px;background:#e9eff6;font-size:14px}.plain:hover{background:#cde1ff}label{display:block;font-size:15px;font-weight:650;margin:18px 0 0}output{font:700 17px var(--mono);color:#16604d;float:right}input{width:100%;margin:10px 0 0;accent-color:#137961}small{font-size:13px;color:#52627a;display:block}.results{background:var(--ink);color:white}.results p{color:#c6d3e8}.results .tag{color:var(--mint)}.results strong{font-size:clamp(42px,5vw,60px);letter-spacing:-3px;line-height:1.3}.bar{height:22px;display:flex;border-radius:5px;overflow:hidden;background:#354361;margin:18px 0 10px}.bar i{background:var(--mint);transition:width .25s}.bar i+i{background:repeating-linear-gradient(115deg,#ff937e 0 6px,#ffb3a1 6px 9px)}.results .row{font:14px var(--mono)}#true{color:var(--mint)}#false{color:var(--coral)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:23px 0}.stats div{border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:#b4c3d9}.stats b{display:block;font-size:24px;color:white}.results p{font-size:15px}.note{border-left:4px solid #1e896c;padding:4px 0 4px 20px;margin:32px 0}.note p,details p{max-width:80ch;margin-top:10px}details{border-top:1px solid #c8d1cd;padding:17px 0}summary{cursor:pointer;font-weight:700}.bio{padding:68px 0;grid-template-columns:2fr 3fr}.bio .tag{color:var(--mint)}.bio p+p{margin-top:14px}footer{border-top:1px solid var(--line);padding:22px 0 32px;font-size:13px;color:var(--soft)}.controls .plain{margin-top:12px}.controls .row button{margin:0}#copy{font-size:14px}.wrap a:hover{color:#146656}
-@media(max-width:810px){.hero,.bio,.grid{grid-template-columns:1fr;gap:28px}.hero{padding:34px 0 45px}.hero p{font-size:17px}.game{max-width:540px;width:100%;justify-self:center}nav{gap:14px;font-size:14px}.brand{font-size:17px;gap:6px}.brand svg{width:24px}header{padding:16px 0}.hero h1{font-size:clamp(50px,12vw,78px);margin:9px 0 14px}.actions{margin-top:18px}.cta{font-size:15px;padding:12px 15px}nav a:last-child{display:none}article,.bio{padding:40px 0}.grid{gap:14px}.game .row{font-size:10px;padding:11px 14px}.quiz{padding:14px}.results .row{gap:8px;font-size:12px}.controls,.results{min-width:0}footer{flex-wrap:wrap}}
+@media(max-width:810px){.hero,.bio,.grid{grid-template-columns:1fr;gap:28px}.hero{padding:34px 0 45px}.hero p{font-size:17px}nav{gap:14px;font-size:14px}.brand{font-size:17px;gap:6px}.brand svg{width:24px}header{padding:16px 0}.hero h1{font-size:clamp(50px,12vw,78px);margin:9px 0 14px}.actions{margin-top:18px}.cta{font-size:15px;padding:12px 15px}nav a:last-child{display:none}article,.bio{padding:40px 0}.grid{gap:14px}.results .row{gap:8px;font-size:12px}.controls,.results{min-width:0}footer{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style></head>
+h1{font-size:clamp(46px,6.6vw,86px)}.hero{grid-template-columns:1.1fr 1fr}.series{padding:32px 0;border-top:1px solid #c8d1cd}.series h2{font-size:clamp(40px,5vw,68px)}.series p{margin-bottom:20px}.entry{display:flex;gap:16px;padding:22px;align-items:center;justify-content:space-between;background:#142342;color:white;border-radius:14px;text-decoration:none}.entry:hover{background:#24406c!important;color:white!important}.entry span{color:#84f5cb;font:14px monospace}summary{font-size:17px}.series details p{margin-top:16px}.bio h2{font-size:clamp(36px,4vw,50px)}@media(max-width:810px){.hero{grid-template-columns:1fr}.entry{align-items:start;flex-direction:column}}.profile{border-top:1px solid var(--line);padding:44px 0 56px}.profile h2{font-size:clamp(34px,4vw,52px)}.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:32px 0}.profile p{margin-top:10px;font-size:16px}.research{padding:25px;background:#1b2947;border-radius:16px}.research h3{margin-top:8px}.research p{max-width:85ch}@media(max-width:810px){.columns{grid-template-columns:1fr;gap:22px}} .latest{padding:clamp(24px,4vw,45px);background:linear-gradient(130deg,#213653,#14213e);border:1px solid #425573;border-radius:20px}.latest h2{font-size:clamp(34px,4vw,50px)}.latest p{margin-bottom:24px}.essay{max-width:780px}.essay h2{font-size:clamp(29px,4vw,42px);margin:38px 0 16px}.essay p{max-width:none;margin-bottom:18px}.essay a{color:#146656}.essay table{border-collapse:collapse;width:100%;margin:20px 0;font-size:16px}.essay td,.essay th{text-align:left;padding:12px 4px;border-bottom:1px solid #ccd4d4}.essay td:last-child,.essay th:last-child{text-align:right} </style></head>
 <body id="top">
-<header><a href="./" class="brand"><svg viewBox="0 0 32 34" aria-hidden="true"><path fill="#84f5cb" d="M1 6 16 0l15 6v15L16 34 1 21z"/><path fill="#101a30" d="M8 10h16v4H13v2h8v4h-8v2h9l-6 5-8-7z"/></svg>Engineering Trust</a><nav><a href="#scanops">Lab 01</a><a href="./#about">Portfolio</a><a href="https://github.com/karteekponnuru">GitHub ↗</a></nav></header>
-<main><section class="hero"><div><div class="tag">ScanOps / Interactive chapter 01</div>
-<h1>590 alerts.<br><em>20 hours.</em></h1>
-<p>Can you keep a security team within its review budget without losing sight of real issues?</p>
-<div class="actions"><a class="cta" href="#scanops">Try the challenge ↓</a><a class="link" href="./">All series</a></div></div>
-<section class="game" aria-label="Quick challenge"><div class="row"><span class="tag">★ Quick play</span><span>SCANOPS &nbsp; 01 / 01</span></div>
-<div class="screen"><canvas width="280" height="107" aria-label="Pixel robot scanning a conveyor belt of alerts"></canvas></div>
-<div class="quiz"><h3>590 alerts. How many are real?</h3><p>Of 10,000 cases, 100 have issues. The scanner catches 95% of those and flags 5% of clean cases.</p>
-<div class="choices"><button>95</button><button>295</button><button>561</button></div><p id="answer" aria-live="polite"></p></div></section></section></main>
-<article id="scanops"><div class="wrap"><div class="row"><span class="tag">ScanOps / Chapter 01 · Synthetic data</span><button id="copy" class="plain">Copy lab link ↗</button></div>
-<h2>The 95% accuracy paradox</h2>
-<p>Imagine your team has 20 hours to review this week’s alerts. Can you stay within budget and catch at least 95 of the 100 real issues? Start by changing the false positive rate.</p>
-<div class="grid"><section class="controls"><div class="row"><h3>Tune the scanner</h3><button class="plain" id="reset">Reset</button></div>
-<label>Real issues per 10,000 <output id="on"></output><input id="n" type="range" min="10" max="1000" step="10" value="100"></label>
-<label>Recall <output id="or"></output><input id="r" type="range" min="0" max="100" value="95"></label><small>Share of real issues caught</small>
-<label>False positive rate <output id="of"></output><input id="f" type="range" min="0" max="10" step=".1" value="5"></label><small>Share of clean cases flagged</small>
-<label>Minutes per review <output id="om"></output><input id="m" type="range" min="1" max="30" value="5"></label>
-<button class="plain" id="compare">Compare with a 1% false positive rate</button></section>
-<section class="results" aria-live="polite"><div class="tag">Review queue · 10,000 cases</div><strong id="count"></strong><p id="summary"></p><div class="bar"><i></i><i></i></div><div class="row"><span id="true"></span><span id="false"></span></div>
-<div class="stats"><div>Accuracy<b id="accuracy"></b></div><div>Precision<b id="precision"></b></div><div>Review time<b id="hours"></b></div><div>Missed issues<b id="miss"></b></div></div><p id="goal"></p></section></div>
-<section class="note"><h3>My decision</h3><p>I’d keep this scanner in advisory mode while I test it on reviewed cases. At the starting settings, 495 false alarms cost over 41 hours of review. Before blocking a release, I’d want to know which issues we miss and whether a team can clear its queue.</p><p>I’d reconsider once the team can reproduce the improvement on fresh data without missing high-impact issues. A second scanner would have to justify the extra review time with unique, confirmed findings.</p></section>
-<details><summary>See the calculation</summary><p id="math"></p><p>Accuracy measures correct decisions across all cases. Precision measures the share of alerts that are real. The false positive rate uses all clean cases as its denominator. At the starting settings, even a scanner that stays silent would be 99% accurate and miss every issue.</p></details>
-<details><summary>What this model leaves out</summary><p>These are synthetic estimates, rounded to whole cases. You can vary recall and false positive rate independently here. In a real scanner, a threshold change can affect both. The 20-hour budget is illustrative. The model assumes one finding per case and equal review time. It excludes duplicates, severity differences and remediation time.</p></details>
-</div></article>
-<section class="wrap bio" id="about"><div><div class="tag">Behind the project</div><h2>Hi, I’m<br><em>Karteek Ponnuru.</em></h2><a href="https://github.com/karteekponnuru">My GitHub ↗</a></div><div><p>I’m a Technical Program Manager at Amazon, where I lead product development and AI security initiatives. I help people without a software engineering background build safe AI products, from the first design review through launch and scaling.</p>
-<p>I’m also pursuing a PhD in Analytics. I use text mining to study how misinformation affects e-commerce operations.</p>
-<p>Engineering Trust is my independent project. I use it to work through security decisions in public and show what evidence would change my mind.</p></div></section>
-<footer><span>© Karteek Ponnuru · Views are my own.</span><a href="#top">Back to top ↑</a></footer>
-<script>
-function model(n,r,f,m){
-  const tp=Math.round(n*r/100),fp=Math.round((10000-n)*f/100);
-  const alerts=tp+fp,miss=n-tp,tn=10000-n-fp;
-  return {tp,fp,alerts,miss,tn,minutes:alerts*m};
-}
-const $=id=>document.getElementById(id),write=(id,v)=>$(id).textContent=v;
-const keys=['n','r','f','m'],pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'N/A';
-function update(){
- const [n,r,f,m]=keys.map(k=>+$(k).value);
- keys.forEach((k,i)=>write('o'+k,[n,r+'%',f+'%',m][i]));
- const {tp,fp,alerts,miss,tn,minutes}=model(n,r,f,m);
- write('count',alerts.toLocaleString('en-US')+' alerts');
- write('summary',alerts?pct(fp,alerts)+' of alerts are false alarms.':'No alerts. Check the missed issues.');
- document.querySelectorAll('.bar i').forEach((e,i)=>e.style.width=((i?fp:tp)/(alerts||1)*100)+'%');
- write('true',tp+' real');write('false',fp+' false alarms');write('accuracy',pct(tp+tn,10000));write('precision',pct(tp,alerts));write('hours',(minutes/60).toFixed(1)+' h');write('miss',miss);
- write('goal',n!==100||m!==5?'Explore mode. Reset to try the original challenge.':minutes>1200?'Over budget by '+(minutes-1200)+' minutes. Try reducing false alarms.':tp<95?'Within budget, but you need to catch '+(95-tp)+' more issues.':'★ Challenge complete! You caught '+tp+' issues within budget.');
- write('math',tp+' true positives + '+fp+' false positives = '+alerts+' alerts. '+tn+' true negatives and '+miss+' missed issues complete the 10,000 cases. Review time = '+alerts+' × '+m+' minutes.');
- write('compare',f===1?'Return to a 5% false positive rate':'Compare with a 1% false positive rate');
-}
-keys.forEach(k=>$(k).oninput=update);
-$('reset').onclick=()=>{keys.forEach(k=>$(k).value=$(k).defaultValue);update()};
-$('compare').onclick=()=>{$('f').value=+$('f').value===1?5:1;update()};update();
-$('copy').onclick=async()=>{const link=location.href.split('#')[0]+'#scanops';try{await navigator.clipboard.writeText(link);write('copy','Lab link copied ✓')}catch{prompt('Copy the starting challenge',link)}};
-let win=false;
-const choices=document.querySelectorAll('.choices button');
-choices.forEach((b,i)=>b.onclick=()=>{choices.forEach(c=>c.setAttribute('aria-pressed',c===b));win=i===0;write('answer',win?'★ Exactly. 95 real issues and 495 false alarms.':'Try again. Apply 95% to the 100 real issues.');paint(0)});
-const ctx=document.querySelector('canvas').getContext('2d');
-function box(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
-const robot=[
-'       yy       ',
-'       yy       ',
-'       bb       ',
-'   wwwwwwwwww   ',
-'  wwllllllllww  ',
-' bwwddddddddwwb ',
-' bwd dmddmd dwb ',
-' bwd dmddmd dwb ',
-' bwwddddddddwwb ',
-'  llwwwwwwwwll  ',
-'     bwwwwb     ',
-'   wblbmmblbw   ',
-'   lb bbbb bl   ',
-'     ll  ll     '];
-const colors={y:'#ffdc80',m:'#84f5cb',b:'#5276e8',w:'#fff7e8',d:'#0b1732',l:'#b3c7ff'};
-function paint(t){
- ctx.clearRect(0,0,280,107);
- for(let i=0;i<42;i++)box((i*59)%280,(i*43)%82,i%5?1:2,1,i%3?'#849acf':'#ffdc80');
- box(0,88,280,19,'#0b1633');box(0,88,280,2,'#597ab0');
- for(let i=0;i<15;i++)box((20*i+t*0.025)%300-20,95,13,4,'#304266');
- for(let j=0;j<6;j++){
- let x=(j*54+t*.025)%324-32;
- box(x,67,24,21,'#101a30');box(x+2,69,20,17,x>140||win?'#84f5cb':'#ff937e');
- box(x+11,72,3,6,'#14223c');box(x+11,80,3,3,'#14223c')}
- box(109,46,62,41,'#84f5cb21');box(104,66+Math.sin(t/350)*17,72,2,'#84f5cb');
- robot.forEach((s,y)=>[...s].forEach((p,x)=>{if(colors[p])box(108+x*4,5+y*4+Math.sin(t/400)*3,4,4,colors[p])}));
- if(win)for(let j=0;j<24;j++)box((j*83)%280,(j*17+t*.04)%80,3,3,j%2?'#ffda80':'#84f5cb');
-}
-function tick(t){paint(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(tick)}tick(0);
-</script></body></html>
+<header><a href="./" class="brand"><svg viewBox="0 0 32 34" aria-hidden="true"><path fill="#84f5cb" d="M1 6 16 0l15 6v15L16 34 1 21z"/><path fill="#101a30" d="M8 10h16v4H13v2h8v4h-8v2h9l-6 5-8-7z"/></svg>Engineering Trust</a><nav><a href="./#work">Notes</a><a href="./#about">About</a><a href="https://github.com/karteekponnuru">GitHub ↗</a></nav></header>
+<main class="essay" style="padding:60px 0"><div class="tag">ScanOps 01 · Design proposal · Karteek Ponnuru</div><h1 style="font-size:clamp(42px,6vw,74px)">What earns the right to <em>block a release?</em></h1><p>I’d give individual scanner rules the authority to stop a release only after seeing how they perform on the teams that have to act on them.</p></main>
+<article><div class="wrap essay"><div class="tag">The product decision</div>
+<h2 style="margin-top:12px">Start with the developer who’s waiting.</h2>
+<p>If a scanner interrupts a release on Friday evening, the developer needs to know what changed, what to do next and who can resolve a disputed finding. I’d design that interaction before turning on enforcement.</p>
+<p>A single on/off switch for the scanner is tempting. It’s simple to roll out and easy to report. It also gives a noisy rule the same authority as one whose findings teams consistently confirm.</p>
+<h2>The cost hidden in a 95% accuracy figure</h2>
+<p>Here’s the synthetic example I used to size the review queue. Of 10,000 cases, 100 contain real issues. At 95% recall and a 5% false positive rate, the scanner produces 590 alerts. Assume five minutes to review each one.</p>
+<table><thead><tr><th>Review queue</th><th>Alerts</th><th>Time</th></tr></thead><tbody><tr><td>Real issues flagged</td><td>95</td><td>7h 55m</td></tr><tr><td>False alarms</td><td>495</td><td>41h 15m</td></tr><tr><th>Total</th><th>590</th><th>49h 10m</th></tr></tbody></table>
+<p>With 20 review hours available, the queue runs over by 29 hours and 10 minutes. Five real issues still slip through. That’s why I’d look at missed issues alongside the time spent clearing false alarms.</p>
+<h2>How I’d roll it out</h2>
+<p><b>Observe first.</b> Record which releases each rule would have blocked. Review a sample of flagged and unflagged changes with the owning teams. Keep existing protections in place.</p>
+<p><b>Promote one rule at a time.</b> I’d start with newly introduced, high-impact findings where the team can verify the evidence and act on it. Each block should include a named owner, a suggested fix and a time-limited exception path with an approver.</p>
+<p><b>Make rollback specific.</b> If a rule update starts delaying unrelated releases, return that rule to advisory mode while the owner investigates. Keep the rest of the policy intact.</p>
+<div class="note"><h3>What would change my mind</h3><p>Selective enforcement costs more to maintain. I’d expand it only when fresh reviews show fewer high-impact misses and the team can resolve disputes within its release window. I’d judge a second scanner by the additional confirmed issues it finds per hour of review.</p></div>
+<p><small>Illustrative model only. These figures are independent of Amazon and do not describe a production deployment.</small></p><a href="./#work">← All design notes</a></div></article><footer>© Karteek Ponnuru · Views are my own.</footer></body></html>
