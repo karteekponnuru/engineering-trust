@@ -1,0 +1,657 @@
+[
+  {
+    "name": "Original",
+    "registry": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "caller": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "grant": {
+      "binding": {
+        "agent": "atlas",
+        "owner": "O1",
+        "instance": "A",
+        "key": "K1",
+        "generation": 1,
+        "model": "M1",
+        "memory": "D1",
+        "tools": "search,book"
+      },
+      "task": "trip-7",
+      "action": "book",
+      "expires": 100
+    },
+    "options": {},
+    "expected": "ALLOW",
+    "observed": "ALLOW"
+  },
+  {
+    "name": "Model update",
+    "registry": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M2",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "caller": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M2",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "grant": {
+      "binding": {
+        "agent": "atlas",
+        "owner": "O1",
+        "instance": "A",
+        "key": "K1",
+        "generation": 1,
+        "model": "M1",
+        "memory": "D1",
+        "tools": "search,book"
+      },
+      "task": "trip-7",
+      "action": "book",
+      "expires": 100
+    },
+    "options": {},
+    "expected": "REVIEW",
+    "observed": "REVIEW"
+  },
+  {
+    "name": "Memory move",
+    "registry": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D2",
+      "tools": "search,book"
+    },
+    "caller": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D2",
+      "tools": "search,book"
+    },
+    "grant": {
+      "binding": {
+        "agent": "atlas",
+        "owner": "O1",
+        "instance": "A",
+        "key": "K1",
+        "generation": 1,
+        "model": "M1",
+        "memory": "D1",
+        "tools": "search,book"
+      },
+      "task": "trip-7",
+      "action": "book",
+      "expires": 100
+    },
+    "options": {},
+    "expected": "REVIEW",
+    "observed": "REVIEW"
+  },
+  {
+    "name": "Tool removed",
+    "registry": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search"
+    },
+    "caller": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search"
+    },
+    "grant": {
+      "binding": {
+        "agent": "atlas",
+        "owner": "O1",
+        "instance": "A",
+        "key": "K1",
+        "generation": 1,
+        "model": "M1",
+        "memory": "D1",
+        "tools": "search,book"
+      },
+      "task": "trip-7",
+      "action": "book",
+      "expires": 100
+    },
+    "options": {},
+    "expected": "DENY",
+    "observed": "DENY"
+  },
+  {
+    "name": "Migration",
+    "registry": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "B",
+      "key": "K2",
+      "generation": 2,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "caller": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "B",
+      "key": "K2",
+      "generation": 2,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "grant": {
+      "binding": {
+        "agent": "atlas",
+        "owner": "O1",
+        "instance": "A",
+        "key": "K1",
+        "generation": 1,
+        "model": "M1",
+        "memory": "D1",
+        "tools": "search,book"
+      },
+      "task": "trip-7",
+      "action": "book",
+      "expires": 100
+    },
+    "options": {},
+    "expected": "REVIEW",
+    "observed": "REVIEW"
+  },
+  {
+    "name": "Retired runtime",
+    "registry": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "B",
+      "key": "K2",
+      "generation": 2,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "caller": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "grant": {
+      "binding": {
+        "agent": "atlas",
+        "owner": "O1",
+        "instance": "A",
+        "key": "K1",
+        "generation": 1,
+        "model": "M1",
+        "memory": "D1",
+        "tools": "search,book"
+      },
+      "task": "trip-7",
+      "action": "book",
+      "expires": 100
+    },
+    "options": {},
+    "expected": "DENY",
+    "observed": "DENY"
+  },
+  {
+    "name": "Copy",
+    "registry": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "caller": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "C",
+      "key": "K3",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "grant": {
+      "binding": {
+        "agent": "atlas",
+        "owner": "O1",
+        "instance": "A",
+        "key": "K1",
+        "generation": 1,
+        "model": "M1",
+        "memory": "D1",
+        "tools": "search,book"
+      },
+      "task": "trip-7",
+      "action": "book",
+      "expires": 100
+    },
+    "options": {},
+    "expected": "DENY",
+    "observed": "DENY"
+  },
+  {
+    "name": "Reapproved",
+    "registry": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "B",
+      "key": "K2",
+      "generation": 2,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "caller": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "B",
+      "key": "K2",
+      "generation": 2,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "grant": {
+      "binding": {
+        "agent": "atlas",
+        "owner": "O1",
+        "instance": "B",
+        "key": "K2",
+        "generation": 2,
+        "model": "M1",
+        "memory": "D1",
+        "tools": "search,book"
+      },
+      "task": "trip-7",
+      "action": "book",
+      "expires": 100
+    },
+    "options": {},
+    "expected": "ALLOW",
+    "observed": "ALLOW"
+  },
+  {
+    "name": "Ownership change",
+    "registry": {
+      "agent": "atlas",
+      "owner": "O2",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "caller": {
+      "agent": "atlas",
+      "owner": "O2",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "grant": {
+      "binding": {
+        "agent": "atlas",
+        "owner": "O1",
+        "instance": "A",
+        "key": "K1",
+        "generation": 1,
+        "model": "M1",
+        "memory": "D1",
+        "tools": "search,book"
+      },
+      "task": "trip-7",
+      "action": "book",
+      "expires": 100
+    },
+    "options": {},
+    "expected": "DENY",
+    "observed": "DENY"
+  },
+  {
+    "name": "Key rotation",
+    "registry": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K4",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "caller": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K4",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "grant": {
+      "binding": {
+        "agent": "atlas",
+        "owner": "O1",
+        "instance": "A",
+        "key": "K1",
+        "generation": 1,
+        "model": "M1",
+        "memory": "D1",
+        "tools": "search,book"
+      },
+      "task": "trip-7",
+      "action": "book",
+      "expires": 100
+    },
+    "options": {},
+    "expected": "REVIEW",
+    "observed": "REVIEW"
+  },
+  {
+    "name": "Expired",
+    "registry": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "caller": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "grant": {
+      "binding": {
+        "agent": "atlas",
+        "owner": "O1",
+        "instance": "A",
+        "key": "K1",
+        "generation": 1,
+        "model": "M1",
+        "memory": "D1",
+        "tools": "search,book"
+      },
+      "task": "trip-7",
+      "action": "book",
+      "expires": 100
+    },
+    "options": {
+      "now": 100
+    },
+    "expected": "DENY",
+    "observed": "DENY"
+  },
+  {
+    "name": "Revoked",
+    "registry": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "caller": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "grant": {
+      "binding": {
+        "agent": "atlas",
+        "owner": "O1",
+        "instance": "A",
+        "key": "K1",
+        "generation": 1,
+        "model": "M1",
+        "memory": "D1",
+        "tools": "search,book"
+      },
+      "task": "trip-7",
+      "action": "book",
+      "expires": 100
+    },
+    "options": {
+      "revoked": true
+    },
+    "expected": "DENY",
+    "observed": "DENY"
+  },
+  {
+    "name": "Unknown state",
+    "registry": null,
+    "caller": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "grant": {
+      "binding": {
+        "agent": "atlas",
+        "owner": "O1",
+        "instance": "A",
+        "key": "K1",
+        "generation": 1,
+        "model": "M1",
+        "memory": "D1",
+        "tools": "search,book"
+      },
+      "task": "trip-7",
+      "action": "book",
+      "expires": 100
+    },
+    "options": {},
+    "expected": "DENY",
+    "observed": "DENY"
+  },
+  {
+    "name": "Different task",
+    "registry": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "caller": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "grant": {
+      "binding": {
+        "agent": "atlas",
+        "owner": "O1",
+        "instance": "A",
+        "key": "K1",
+        "generation": 1,
+        "model": "M1",
+        "memory": "D1",
+        "tools": "search,book"
+      },
+      "task": "trip-7",
+      "action": "book",
+      "expires": 100
+    },
+    "options": {
+      "task": "trip-8"
+    },
+    "expected": "DENY",
+    "observed": "DENY"
+  },
+  {
+    "name": "Invalid proof",
+    "registry": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "caller": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "grant": {
+      "binding": {
+        "agent": "atlas",
+        "owner": "O1",
+        "instance": "A",
+        "key": "K1",
+        "generation": 1,
+        "model": "M1",
+        "memory": "D1",
+        "tools": "search,book"
+      },
+      "task": "trip-7",
+      "action": "book",
+      "expires": 100
+    },
+    "options": {
+      "verified": false
+    },
+    "expected": "DENY",
+    "observed": "DENY"
+  },
+  {
+    "name": "Indistinguishable copy",
+    "registry": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "caller": {
+      "agent": "atlas",
+      "owner": "O1",
+      "instance": "A",
+      "key": "K1",
+      "generation": 1,
+      "model": "M1",
+      "memory": "D1",
+      "tools": "search,book"
+    },
+    "grant": {
+      "binding": {
+        "agent": "atlas",
+        "owner": "O1",
+        "instance": "A",
+        "key": "K1",
+        "generation": 1,
+        "model": "M1",
+        "memory": "D1",
+        "tools": "search,book"
+      },
+      "task": "trip-7",
+      "action": "book",
+      "expires": 100
+    },
+    "options": {},
+    "expected": "ALLOW",
+    "observed": "ALLOW"
+  }
+]
