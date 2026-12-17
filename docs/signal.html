@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Signal · When a scanner misses the route | Karteek Ponnuru</title>
+<style>
+*{box-sizing:border-box}body{--ink:#10292c;--sea:#006b61;--red:#b43816;--paper:#fff6df;--sun:#ffbf40;background:var(--paper);color:var(--ink);margin:auto;width:min(1120px,92%);font:18px/1.55 system-ui,sans-serif}
+a{color:var(--sea);font-weight:750;text-underline-offset:4px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:20px 0;border-bottom:3px solid}small,.tag,label{font: bold 14px/1.5 monospace;letter-spacing:.04em}.tag{color:var(--sea);text-transform:uppercase}h1,h2,h3,p{margin:0 0 18px}h1,h2,h3{line-height:1.05;letter-spacing:-.047em}h1{font-size:clamp(43px,5.3vw,73px);margin-top:16px}h2{font-size:clamp(32px,4vw,52px);margin-top:12px}h3{font-size:26px}em{color:var(--red);font-style:normal}p{max-width:68ch}.grid>*{min-width:0;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}section{padding:52px 0;border-bottom:2px solid}svg{width:100%;min-width:0;display:block}button,.cta,select{cursor:pointer;color:var(--ink);background:#fffdf5;padding:11px 15px;border:2px solid var(--ink);border-radius:6px;font:bold 16px system-ui}.cta,button[aria-pressed=true]{display:inline-block;background:var(--sun);box-shadow:3px 3px var(--ink);text-decoration:none}button:hover,.cta:hover{transform:translateY(-2px)}.panel{background:#fffdf5;border:3px solid;padding:clamp(14px,2.4vw,30px);box-shadow:6px 6px var(--ink);margin:24px 6px 18px 0}.dark{background:var(--ink);color:var(--paper);padding:24px}.dark .tag,.dark a{color:#76edcf}.dark p{margin:10px 0}.wire{stroke-dasharray:10 7;animation:flow 1.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-34}}@media(prefers-reduced-motion:reduce){.wire{animation:none}}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.controls label{display:grid;flex:1;gap:5px}.bar{display:flex;height:21px;background:#ddd;border-radius:4px;overflow:hidden;margin:6px 0}.bar i{transition:width .25s}.result{margin-top:22px}summary{cursor:pointer;font-weight:800;padding:16px 0}details{border-top:1px solid #907f63}code{font-size:.9em}input{accent-color:var(--sea);width:100%}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}.steps div{padding:17px;border-top:5px solid var(--sea);background:#fffdf5}.steps b{display:block;margin-bottom:8px}.chart{font-size:15px}.chart b{font-size:18px}.chip{background:var(--sun);color:var(--ink);padding:2px 7px}footer{border:0;font-size:15px}
+@media(max-width:780px){.grid,.steps{grid-template-columns:1fr;gap:16px}body{font-size:16px}section{padding:34px 0}header{font-size:14px}.panel{margin-top:15px}small,.tag,label{font-size:13px}.dark{padding:15px}.controls>*{flex-grow:1}select{max-width:100%}}
+</style>
+<header id=top><a href="index.html#theme-3">← Engineering Trust</a><small>KARTEEK PONNURU</small></header>
+<main>
+<section class=grid><div><span class=tag>02 / Application security · Signal</span>
+<h1>The scanner flagged <em>line 920.</em><br>Was it right?</h1>
+<p>Imagine you’re about to ship an invoice viewer. Your scanner says anyone can read a customer’s invoice. You point to the ownership check on line 80.</p>
+<p>I’d want to see how many ways there are to reach line 920 before closing that alert.</p>
+<a class=cta href="#routes">Trace the invoice ↓</a>　<a href="#lab">Run the experiment</a></div>
+<svg viewBox="0 0 510 438" role=img aria-label="A teal robot examines a long printout. The scanner sees the invoice read but misses the ownership check.">
+<defs><pattern id=dots width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#143131" opacity=".26"/></pattern></defs>
+<g stroke="#10292c" stroke-width="5" stroke-linejoin="round"><path fill="#ffbf40" d="M6 34L491 6 505 410 19 431Z"/><path fill="url(#dots)" stroke="none" d="M6 34L491 6 505 410 19 431Z"/>
+<g transform="rotate(5 355 200)"><path fill="#fffdf5" d="M199 38H459V377l-13 -11 -13 11 -13 -11 -13 11 -13 -11 -13 11 -13 -11 -13 11 -13 -11 -13 11 -13 -11 -13 11 -13 -11 -13 11 -13 -11 -13 11 -13 -11 -13 11 -13 -11 -13 11Z"/>
+<path stroke="#00756f" d="M219 109H437"/><path stroke="#b3bdb4" stroke-width="9" d="M224 142H405M224 169H382M224 196H432M224 223H370M224 250H405M224 331H395"/>
+<path fill="#ff693e" d="M210 269H450V312H210Z"/><g stroke="none" fill="#10292c" font-family="monospace" font-weight="bold" font-size="19"><text x="219" y="88">080  checkOwner()</text><text x="219" y="298">920  readInvoice()</text></g></g>
+<g transform="rotate(-10 130 260)"><rect x="70" y="273" width="138" height="112" rx="44" fill="#fffdf5"/><path fill="#00756f" d="M94 320H183V353H94Z"/><path d="M128 174V133"/><circle cx="128" cy="128" r="14" fill="#ff693e"/><rect x="23" y="154" width="218" height="146" rx="67" fill="#049b8b"/><rect x="42" y="178" width="182" height="96" rx="47" fill="#10292c"/><path stroke="#80ffe5" stroke-width="12" stroke-linecap="round" d="M98 211v24m63 -24v24"/></g>
+<path stroke-width="23" stroke-linecap="round" d="M198 372L279 307"/><circle cx="312" cy="280" r="61" fill="#cdffff" fill-opacity=".28" stroke-width="12"/><path stroke="white" stroke-width="7" fill="none" d="M274 267Q282 244 302 241"/><path fill="#fffdf5" d="M34 70L76 111 54 58ZM97 53L109 101 121 49Z"/></g></svg></section>
+<section id=routes><span class=tag>01 / The finding</span><h2>One invoice. Two ways in.</h2>
+<p>In this fictional store, only the owner may read an invoice. Start with the customer portal, then add PDF downloads. Watch what happens to the same alert.</p>
+<div class=controls id=buttons><button aria-pressed=true>Portal only</button><button aria-pressed=false>+ PDF download</button><button aria-pressed=false>+ Managed gateway</button></div>
+<div class="grid panel"><svg viewBox="0 0 460 342" role=img aria-label="Route diagram for the selected scenario"><defs><marker id=arrow markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#10292c"/></marker></defs><g id=map></g></svg>
+<div aria-live=polite><span class=tag id=status></span><h3 id=decision></h3><p id=reason></p><small id=evidence></small></div></div>
+<p>The expensive mistake here is closing the finding everywhere because one route is safe. I’d attach the decision to a route, the invoice ID it uses and the version I reviewed.</p></section>
+<section id=lab><span class=tag>02 / The experiment</span><h2>How far can the scanner see?</h2>
+<p>I built a small experiment to isolate what happens when related code drifts apart. Move the context limit past 840 lines. A nearby check becomes visible. Does the second route get any safer?</p>
+<div class=panel>
+<div class=controls><label>Look back <output id=span></output><input id=windowSize aria-label="Lines before read" type=range min=20 max=1200 step=20 value=200></label>
+<label>Call depth<select id=depth><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label>Application<select id=app><option>All modules</option><option>Invoices</option><option>Orders</option><option>Returns</option></select></label></div>
+<div class=chart id=chart aria-live=polite></div>
+<div class=row style="margin:20px 0"><small style="color:#006b61">■ Correct</small><small style="color:#b43816">■ False alarm</small><small>■ Missed issue</small><small style="color:#875000">■ Review</small></div>
+<div class=dark id=insight></div>
+<div class=controls><button id=save>Download results ↓</button><button id=reset>Reset</button></div></div>
+<h3>Where did the false alarms go?</h3><p>At the default settings, looking for a check anywhere in the module cuts false alarms from 48 to zero. It also triples missed issues from 24 to 72. The dashboard would look quieter while more unsafe cases slipped through. That’s why I’d show both counts in a release review.</p><details><summary>What did the browser actually measure?</summary><p>These are deterministic rules over synthetic route records. Each module has six distances, four call depths and three cases per pair. Both routes check ownership, only one checks, or neither checks. Each case has a known answer. The graph has complete route information by construction.</p>
+<p>The first rule clears a case if it sees any check within the window. The second searches the entire module for any check. The third follows each route up to the chosen depth. An unresolved path goes to review unless a bypass is already known. Reviews stay outside the correct count.</p><p>The results show the effect of these assumptions. They say nothing about a commercial scanner’s accuracy or how well a model understands real code. There’s no model call here.</p></details>
+<details><summary>How should I read precision and recall?</summary><p>Precision is the share of alerts that flag a real issue. Recall is the share of all real issues flagged automatically. A real issue sent to review reduces automated recall. Coverage is the share decided without review. A dash means there were no alerts to score.</p></details>
+</section>
+<section><span class=tag>03 / Behind the design</span><h2>What I’d give the AI reviewer</h2>
+<p>I’d start with the smallest piece of evidence someone could use to challenge the alert. For the PDF route, that’s the path from the download request to the invoice read, including every place the invoice ID changes.</p>
+<div class="panel dark"><svg viewBox="0 0 500 408" role=img aria-label="Proposed system. Source and scanner findings feed path analysis. Policy and deployment evidence feed control verification. Both produce a versioned evidence record for policy decisions and AI explanations.">
+<g fill="none" stroke="#ffbf40" stroke-width="3" class=wire><path d="M121 61V107M379 61V107M121 163V200H379V163M250 200V234M250 291V320H121V350M250 320H379V350"/></g>
+<g fill="#fff6df"><rect width="242" height="61" rx="8"/><rect x="258" width="242" height="61" rx="8"/><rect y="107" width="242" height="56" rx="8"/><rect x="258" y="107" width="242" height="56" rx="8"/><rect x="90" y="234" width="320" height="57" fill="#ffbf40" rx="8"/><rect y="350" width="242" height="56" rx="8"/><rect x="258" y="350" width="242" height="56" rx="8"/></g>
+<g fill="#10292c" text-anchor="middle" font-size="18" font-weight="700"><text x="121" y="37">Code + scanner alerts</text><text x="379" y="37">Policy + live config</text><text x="121" y="142">Trace calls &amp; data</text><text x="379" y="142">Verify controls</text><text x="250" y="270">Versioned evidence record</text><text x="121" y="385">Release policy</text><text x="379" y="385">AI explanation</text></g></svg></div>
+<div class=steps><div><b>1 / Follow the ID</b>Does the ownership check run before the read on every path? If a later assignment changes the ID, the earlier check may protect a different invoice.</div><div><b>2 / Verify the gateway</b>A platform can support authentication while leaving invoice ownership to the app. I’d look up the deployed route, policy version and enforcement settings.</div><div><b>3 / Resolve disagreement</b>If two tools disagree, show the path each used. A verified bypass can block a release. Missing evidence goes to a reviewer with the open question attached.</div></div>
+<details><summary>Why use an LLM at all?</summary><p>I’d first try a template with source links. I’d test a small model for explaining long paths and a larger one on disputed cases. I’d only pay for the upgrade if reviewers resolve cases faster without accepting more incorrect explanations. Treat code comments as untrusted input, redact secrets and keep release permissions outside the model.</p></details>
+<details><summary>Where does a graph fall short?</summary><p>Runtime routing, generated code and external services can leave edges unresolved. I’d store those gaps with the evidence. On each commit, update changed functions and revisit their callers. A gateway change should also invalidate decisions that depend on it, even if the code hasn’t changed.</p></details>
+<details><summary>What would it cost to run?</summary>
+<p>Estimate input spend for one thousand findings. These are editable assumptions. Output, indexing, retries and human review cost extra.</p>
+<div class=controls><label>Tokens per finding<select id=tokens><option>2000</option><option>8000</option><option>32000</option></select></label><label>USD per million input tokens<select id=rate><option>0.50</option><option>2</option><option>10</option></select></label></div><p id=price></p></details>
+<details><summary>When would I let it block a release?</summary><p>First run silently alongside existing checks. Have reviewers independently label a sample of alerts and cleared cases, including generated routes and platform controls. Compare missed severe issues, false alarms, review minutes and 95th percentile scan time by repository size. Only enable blocking on verified cases for a pilot team. Roll back to advisory mode if a known bypass starts clearing or evidence goes stale.</p></details>
+</section>
+<section><span class=tag>04 / The next decision</span><h2>“Our platform handles that.”</h2><p>That’s a reasonable response to an alert. My next question would be which control runs on this particular route. The next Signal case will explore how a builder can show that evidence and what should happen when the platform changes.</p><a href="agent-identity.html">← Previous case · Two agents, one booking</a></section></main>
+<footer><span>© Karteek Ponnuru · Independent design study</span><a href="#top">Back to top ↑</a></footer>
+<script>
+const $=id=>document.getElementById(id), ink='#10292c',teal='#006b61',red='#b43816',gold='#ffbf40'
+function route(n){
+ const x=n?111:230,c=n===1?red:ink
+ const node=(x,y,s,color=ink)=>'<rect x="'+(x-103)+'" y="'+(y-30)+'" width="206" height="60" rx="10" fill="'+color+'"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" fill="white" font-size="18" font-weight="bold">'+s+'</text>'
+ const path=(x,to,color)=>'<path class="wire" stroke="'+color+'" stroke-width="3" fill="none" marker-end="url(#arrow)" d="M'+x+' 68V128 M'+x+' 190V227H'+to+'V269"/>'
+ $('map').innerHTML=path(x,n?180:230,teal)+node(x,38,'Portal')+node(x,160,'80 · Check owner',teal)+(n?path(349,280,c)+node(349,38,'PDF download')+node(349,160,n===1?'No check':'Gateway ?',c):'')+node(230,301,'920 · Read invoice')
+ const data=[['False positive','Clear the portal alert','The portal checks the owner of the same invoice before reading it. That’s the only path in this example.','portal → checkOwner → readInvoice'],['Confirmed issue','Block the PDF route','The download accepts an invoice ID and returns the invoice without checking ownership. The original portal path is still safe.','download → readInvoice'],['Incomplete evidence','Review the gateway','The gateway signs users in. Does it also verify ownership of this invoice? I’d request the deployed rule before clearing the finding.','Missing evidence · route policy']][n]
+ ;['status','decision','reason','evidence'].forEach((k,i)=>$(k).textContent=data[i])
+ Array.from($('buttons').children).forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
+}
+Array.from($('buttons').children).forEach((b,i)=>b.onclick=()=>route(i));route(0)
+let records=[]
+const pct=(a,b)=>b?Math.round(100*a/b)+'%':'—'
+function run(){
+ const w=+$('windowSize').value,d=+$('depth').value,app=$('app').value
+ $('span').textContent=w+' lines'
+ records=[]
+ for(const module of ['Invoices','Orders','Returns'])if(app===module||app==='All modules')
+ for(const gap of [40,120,240,500,840,1120])for(let hops=1;hops<=4;hops++)for(const kind of ['both','one','neither']){
+ const expected=kind==='both'?'clear':'flag',paths=[kind!=='neither',kind==='both'].map(guard=>[...Array(hops-1).fill('call'),guard?'checked':'unchecked'])
+ const visible=paths.map(p=>p.slice(0,d).at(-1))
+ const graph=visible.includes('unchecked')?'flag':visible.includes('call')?'review':'clear'
+ records.push({module,gap,hops,paths,expected,window:gap<=w&&kind!=='neither'?'clear':'flag',whole:kind==='neither'?'flag':'clear',graph})
+ }
+ const N=records.length
+ $('chart').innerHTML=[['window','Nearby lines'],['whole','Any check in the module'],['graph','Follow both routes']].map(([key,title])=>{
+ let tp=0,fp=0,miss=0,review=0
+ for(const r of records){if(r[key]==='review')review++;else if(r[key]==='flag')r.expected==='flag'?tp++:fp++;else if(r.expected==='flag')miss++}
+ const values=[N-fp-miss-review,fp,miss,review]
+ return '<div class=result><b>'+title+'</b><div class=bar>'+values.map((v,i)=>'<i style="background:'+[teal,red,ink,gold][i]+';width:'+100*v/N+'%"></i>').join('')+'</div>'+values.map((v,i)=>v+' '+['correct','false alarms','missed','for review'][i]).join(' · ')+'<br>Precision '+pct(tp,tp+fp)+' · Recall '+pct(tp,records.filter(r=>r.expected==='flag').length)+' · Coverage '+pct(N-review,N)+'</div>'
+ }).join('')
+ $('insight').textContent=N+' synthetic cases. '+(w<840?'The nearby rule misses the portal check 840 lines away. It flags even the safe portal.':'The nearby rule sees the portal check and clears the unsafe PDF route too.')+' '+(d<4?'At depth '+d+', longer paths still need review.':'At depth four, every synthetic path is visible. Real applications may still have unknown callers.')
+ $('price').textContent='$'+(+$('tokens').value*+$('rate').value/1000).toFixed(2)+' per 1,000 findings.'
+}
+document.querySelectorAll('select,input').forEach(e=>e.oninput=run)
+$('reset').onclick=()=>{$('depth').value=2;$('windowSize').value=200;$('app').selectedIndex=0;run()}
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({lookback:+$('windowSize').value,depth:+$('depth').value,records},null,2)],{type:'application/json'}));a.download='signal-cases.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+run()
+</script></html>
