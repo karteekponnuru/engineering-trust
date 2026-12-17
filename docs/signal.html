@@ -1,18 +1,23 @@
 <!doctype html>
 <html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
-<title>Signal · When a scanner misses the route | Karteek Ponnuru</title>
+<title>Signal · Designing an AI-assisted code scanner | Karteek Ponnuru</title>
 <style>
 *{box-sizing:border-box}body{--ink:#10292c;--sea:#006b61;--red:#b43816;--paper:#fff6df;--sun:#ffbf40;background:var(--paper);color:var(--ink);margin:auto;width:min(1120px,92%);font:18px/1.55 system-ui,sans-serif}
 a{color:var(--sea);font-weight:750;text-underline-offset:4px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:20px 0;border-bottom:3px solid}small,.tag,label{font: bold 14px/1.5 monospace;letter-spacing:.04em}.tag{color:var(--sea);text-transform:uppercase}h1,h2,h3,p{margin:0 0 18px}h1,h2,h3{line-height:1.05;letter-spacing:-.047em}h1{font-size:clamp(43px,5.3vw,73px);margin-top:16px}h2{font-size:clamp(32px,4vw,52px);margin-top:12px}h3{font-size:26px}em{color:var(--red);font-style:normal}p{max-width:68ch}.grid>*{min-width:0;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}section{padding:52px 0;border-bottom:2px solid}svg{width:100%;min-width:0;display:block}button,.cta,select{cursor:pointer;color:var(--ink);background:#fffdf5;padding:11px 15px;border:2px solid var(--ink);border-radius:6px;font:bold 16px system-ui}.cta,button[aria-pressed=true]{display:inline-block;background:var(--sun);box-shadow:3px 3px var(--ink);text-decoration:none}button:hover,.cta:hover{transform:translateY(-2px)}.panel{background:#fffdf5;border:3px solid;padding:clamp(14px,2.4vw,30px);box-shadow:6px 6px var(--ink);margin:24px 6px 18px 0}.dark{background:var(--ink);color:var(--paper);padding:24px}.dark .tag,.dark a{color:#76edcf}.dark p{margin:10px 0}.wire{stroke-dasharray:10 7;animation:flow 1.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-34}}@media(prefers-reduced-motion:reduce){.wire{animation:none}}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.controls label{display:grid;flex:1;gap:5px}.bar{display:flex;height:21px;background:#ddd;border-radius:4px;overflow:hidden;margin:6px 0}.bar i{transition:width .25s}.result{margin-top:22px}summary{cursor:pointer;font-weight:800;padding:16px 0}details{border-top:1px solid #907f63}code{font-size:.9em}input{accent-color:var(--sea);width:100%}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}.steps div{padding:17px;border-top:5px solid var(--sea);background:#fffdf5}.steps b{display:block;margin-bottom:8px}.chart{font-size:15px}.chart b{font-size:18px}.chip{background:var(--sun);color:var(--ink);padding:2px 7px}footer{border:0;font-size:15px}
 @media(max-width:780px){.grid,.steps{grid-template-columns:1fr;gap:16px}body{font-size:16px}section{padding:34px 0}header{font-size:14px}.panel{margin-top:15px}small,.tag,label{font-size:13px}.dark{padding:15px}.controls>*{flex-grow:1}select{max-width:100%}}
+nav{display:flex;flex-wrap:wrap;gap:10px 23px;padding:17px 0;border-bottom:1px solid;font-size:15px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}.rail,.pair{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.rail b{background:#eae7db;padding:14px 5px;font-size:14px;text-align:center;border-bottom:4px solid #a6a8a4;display:grid;align-items:center}.rail .on{background:#b4efdb;border-color:var(--sea)}.rail .on:before{content:'✓ '}.rail b:not(.on):before{content:'–'}#plan h3{margin:22px 0 10px}
+.blueprint{align-items:start;margin-top:30px;grid-template-columns:1.15fr 1fr}.board{background-color:var(--ink);background-image:radial-gradient(#305256 1px, transparent 1px);background-size:15px 15px;padding:24px;color:#fff6df;text-align:center}.board button{background:#edf9ef;display:block;width:100%;font-size:17px;padding:10px 5px;border:2px solid transparent}.board button span{display:block;font-size:14px;font-weight:500;margin-top:3px}.board button[aria-pressed=true]{background:var(--sun);box-shadow:none}.board button:focus-visible{outline:3px solid coral}.board .source{background:#a0e6d2}.pair{grid-template-columns:1fr 1fr;gap:12px}.down{font:bold 22px/1.3 monospace;color:var(--sun)}.fork{height:14px;width:51%;border:2px solid var(--sun);border-bottom:0;margin:13px auto 0;position:relative}.fork:before{content:'';height:13px;width:2px;background:var(--sun);position:absolute;bottom:100%;left:50%}.merge{transform:rotate(180deg);margin:0 auto 13px}.loop{font-size:14px;margin-top:15px;color:#9bf8df}
+#notes{position:sticky;top:24px;border-top:6px solid var(--sea);padding:20px 0}#notes h3{font-size:34px;margin:10px 0 20px}#notes strong{display:block;color:var(--sea);font-size:15px;margin-bottom:4px}button:disabled{opacity:.55;cursor:default}.heroActions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:780px){.blueprint{grid-template-columns:1fr}.board{padding:14px}.board button{font-size:15px}.board button span{font-size:13px}#notes{position:static}.rail{grid-template-columns:1fr 1fr}.rail b{padding:6px;display:block}.rail b:last-child{grid-column:1/-1}.board small{font-size:11px}#proof{font-size:14px}}
 </style>
 <header id=top><a href="index.html#theme-3">← Engineering Trust</a><small>KARTEEK PONNURU</small></header>
 <main>
 <section class=grid><div><span class=tag>02 / Application security · Signal</span>
 <h1>The scanner flagged <em>line 920.</em><br>Was it right?</h1>
-<p>Imagine you’re about to ship an invoice viewer. Your scanner says anyone can read a customer’s invoice. You point to the ownership check on line 80.</p>
-<p>I’d want to see how many ways there are to reach line 920 before closing that alert.</p>
-<a class=cta href="#routes">Trace the invoice ↓</a>　<a href="#lab">Run the experiment</a></div>
+<p>The developer points to an ownership check on line 80. It’s there. But does every request go through it?</p>
+<p>In Signal, I explore how I’d scan a large codebase, handle conflicting evidence and decide when a finding should stop a release.</p>
+<div class=heroActions><a class=cta href="#architecture">Explore the architecture ↓</a><a href="#lab">Try 216 cases</a></div></div>
 <svg viewBox="0 0 510 438" role=img aria-label="A teal robot examines a long printout. The scanner sees the invoice read but misses the ownership check.">
 <defs><pattern id=dots width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#143131" opacity=".26"/></pattern></defs>
 <g stroke="#10292c" stroke-width="5" stroke-linejoin="round"><path fill="#ffbf40" d="M6 34L491 6 505 410 19 431Z"/><path fill="url(#dots)" stroke="none" d="M6 34L491 6 505 410 19 431Z"/>
@@ -21,13 +26,49 @@ a{color:var(--sea);font-weight:750;text-underline-offset:4px}header,footer,.row{
 <path fill="#ff693e" d="M210 269H450V312H210Z"/><g stroke="none" fill="#10292c" font-family="monospace" font-weight="bold" font-size="19"><text x="219" y="88">080  checkOwner()</text><text x="219" y="298">920  readInvoice()</text></g></g>
 <g transform="rotate(-10 130 260)"><rect x="70" y="273" width="138" height="112" rx="44" fill="#fffdf5"/><path fill="#00756f" d="M94 320H183V353H94Z"/><path d="M128 174V133"/><circle cx="128" cy="128" r="14" fill="#ff693e"/><rect x="23" y="154" width="218" height="146" rx="67" fill="#049b8b"/><rect x="42" y="178" width="182" height="96" rx="47" fill="#10292c"/><path stroke="#80ffe5" stroke-width="12" stroke-linecap="round" d="M98 211v24m63 -24v24"/></g>
 <path stroke-width="23" stroke-linecap="round" d="M198 372L279 307"/><circle cx="312" cy="280" r="61" fill="#cdffff" fill-opacity=".28" stroke-width="12"/><path stroke="white" stroke-width="7" fill="none" d="M274 267Q282 244 302 241"/><path fill="#fffdf5" d="M34 70L76 111 54 58ZM97 53L109 101 121 49Z"/></g></svg></section>
-<section id=routes><span class=tag>01 / The finding</span><h2>One invoice. Two ways in.</h2>
+<nav aria-label="Case study"><a href="#scope">Scan scope</a><a href="#architecture">Architecture</a><a href="#routes">Paths</a><a href="#lab">Experiment</a><a href="#models">AI review</a><a href="#contest">Contests</a><a href="#launch">Rollout</a></nav>
+<section id=scope>
+<span class=tag>01 / Before the scan</span><h2>One changed file. How much do I rescan?</h2>
+<p>Imagine a store with 500,000 lines of code spread across several repositories. A developer adds a PDF download to the orders service. The invoice reader hasn’t changed in months. Its list of callers just did.</p>
+<p>A scan of the diff alone could miss that relationship. A full scan on every commit makes every developer wait. I’d let the event determine the scope.</p>
+<div class=panel><small>SCAN PLANNER · ILLUSTRATIVE EVENTS</small>
+<div class=controls id=events><button aria-pressed=true>New PDF route</button><button aria-pressed=false>Shared library update</button><button aria-pressed=false>Nightly baseline</button></div>
+<div class=rail aria-hidden=true><b>Portal</b><b>PDF route</b><b>Invoice reader</b><b>Shared library</b><b>Other services</b></div>
+<div aria-live=polite id=plan></div></div>
+<details><summary>How I’d keep incremental scans honest</summary><p>At onboarding I’d record the repositories, deployed versions, service owners, data classes and platform controls. I’d run a full baseline before trusting a diff. If the dependency map is stale, I’d expand the scan and show the gap until it finishes.</p><p>I’d cache file analysis by content hash, parser version and ruleset. A cached parse can survive a new caller. A decision about who can read an invoice can’t. I’d invalidate decisions when a dependent route, deployment, policy or exception changes.</p></details>
+</section>
+<section id=architecture><span class=tag>02 / Proposed system architecture</span>
+<h2>How I’d turn a scan into a release decision</h2>
+<p>Here’s the architecture I’d build for Signal. Select a component to see what it does, why it belongs there and what can go wrong.</p>
+<div class="blueprint grid">
+<div class=board id=diagram role=group aria-label="Architecture, read from top to bottom">
+<small>COMMIT · DEPENDENCY UPDATE · TIMER</small>
+<div class=down>↓</div>
+<button aria-pressed=true>Scan planner<span>Job queue + cache</span></button>
+<div class=fork></div>
+<div class=pair><button>Scanning engines<span>Static analysis, packages, secrets</span></button><button>Code graph<span>Calls, branches, data flow</span></button></div>
+<div class="fork merge"></div>
+<button>Evidence assembly<span>Group alerts by rule and route</span></button>
+<div class=down>↕</div>
+<button class=source>Enterprise sources<span>Policy · inventory · gateway · exceptions</span></button>
+<div class=down>↓</div>
+<small>ENRICHED EVIDENCE</small>
+<div class=fork></div>
+<div class=pair><button>Release policy<span>Block, clear or review</span></button><button>AI reviewer<span>Explain and cite</span></button></div>
+<div class="fork merge"></div>
+<button>Developer console<span>Fix · contest · request exception</span></button>
+<div class=loop>↺ &nbsp; Verified changes trigger a fresh evaluation</div>
+</div>
+<article aria-live=polite id=notes tabindex=-1></article>
+</div>
+</section>
+<section id=routes><span class=tag>03 / The finding</span><h2>One invoice. Two ways in.</h2>
 <p>In this fictional store, only the owner may read an invoice. Start with the customer portal, then add PDF downloads. Watch what happens to the same alert.</p>
 <div class=controls id=buttons><button aria-pressed=true>Portal only</button><button aria-pressed=false>+ PDF download</button><button aria-pressed=false>+ Managed gateway</button></div>
 <div class="grid panel"><svg viewBox="0 0 460 342" role=img aria-label="Route diagram for the selected scenario"><defs><marker id=arrow markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#10292c"/></marker></defs><g id=map></g></svg>
 <div aria-live=polite><span class=tag id=status></span><h3 id=decision></h3><p id=reason></p><small id=evidence></small></div></div>
 <p>The expensive mistake here is closing the finding everywhere because one route is safe. I’d attach the decision to a route, the invoice ID it uses and the version I reviewed.</p></section>
-<section id=lab><span class=tag>02 / The experiment</span><h2>How far can the scanner see?</h2>
+<section id=lab><span class=tag>04 / The experiment</span><h2>How far can the scanner see?</h2>
 <p>I built a small experiment to isolate what happens when related code drifts apart. Move the context limit past 840 lines. A nearby check becomes visible. Does the second route get any safer?</p>
 <div class=panel>
 <div class=controls><label>Look back <output id=span></output><input id=windowSize aria-label="Lines before read" type=range min=20 max=1200 step=20 value=200></label>
@@ -41,22 +82,31 @@ a{color:var(--sea);font-weight:750;text-underline-offset:4px}header,footer,.row{
 <p>The first rule clears a case if it sees any check within the window. The second searches the entire module for any check. The third follows each route up to the chosen depth. An unresolved path goes to review unless a bypass is already known. Reviews stay outside the correct count.</p><p>The results show the effect of these assumptions. They say nothing about a commercial scanner’s accuracy or how well a model understands real code. There’s no model call here.</p></details>
 <details><summary>How should I read precision and recall?</summary><p>Precision is the share of alerts that flag a real issue. Recall is the share of all real issues flagged automatically. A real issue sent to review reduces automated recall. Coverage is the share decided without review. A dash means there were no alerts to score.</p></details>
 </section>
-<section><span class=tag>03 / Behind the design</span><h2>What I’d give the AI reviewer</h2>
-<p>I’d start with the smallest piece of evidence someone could use to challenge the alert. For the PDF route, that’s the path from the download request to the invoice read, including every place the invoice ID changes.</p>
-<div class="panel dark"><svg viewBox="0 0 500 408" role=img aria-label="Proposed system. Source and scanner findings feed path analysis. Policy and deployment evidence feed control verification. Both produce a versioned evidence record for policy decisions and AI explanations.">
-<g fill="none" stroke="#ffbf40" stroke-width="3" class=wire><path d="M121 61V107M379 61V107M121 163V200H379V163M250 200V234M250 291V320H121V350M250 320H379V350"/></g>
-<g fill="#fff6df"><rect width="242" height="61" rx="8"/><rect x="258" width="242" height="61" rx="8"/><rect y="107" width="242" height="56" rx="8"/><rect x="258" y="107" width="242" height="56" rx="8"/><rect x="90" y="234" width="320" height="57" fill="#ffbf40" rx="8"/><rect y="350" width="242" height="56" rx="8"/><rect x="258" y="350" width="242" height="56" rx="8"/></g>
-<g fill="#10292c" text-anchor="middle" font-size="18" font-weight="700"><text x="121" y="37">Code + scanner alerts</text><text x="379" y="37">Policy + live config</text><text x="121" y="142">Trace calls &amp; data</text><text x="379" y="142">Verify controls</text><text x="250" y="270">Versioned evidence record</text><text x="121" y="385">Release policy</text><text x="379" y="385">AI explanation</text></g></svg></div>
-<div class=steps><div><b>1 / Follow the ID</b>Does the ownership check run before the read on every path? If a later assignment changes the ID, the earlier check may protect a different invoice.</div><div><b>2 / Verify the gateway</b>A platform can support authentication while leaving invoice ownership to the app. I’d look up the deployed route, policy version and enforcement settings.</div><div><b>3 / Resolve disagreement</b>If two tools disagree, show the path each used. A verified bypass can block a release. Missing evidence goes to a reviewer with the open question attached.</div></div>
-<details><summary>Why use an LLM at all?</summary><p>I’d first try a template with source links. I’d test a small model for explaining long paths and a larger one on disputed cases. I’d only pay for the upgrade if reviewers resolve cases faster without accepting more incorrect explanations. Treat code comments as untrusted input, redact secrets and keep release permissions outside the model.</p></details>
-<details><summary>Where does a graph fall short?</summary><p>Runtime routing, generated code and external services can leave edges unresolved. I’d store those gaps with the evidence. On each commit, update changed functions and revisit their callers. A gateway change should also invalidate decisions that depend on it, even if the code hasn’t changed.</p></details>
+<section id=models><span class=tag>05 / Model selection</span><h2>How much context is worth paying for?</h2>
+<p>For a straightforward missing check, I’d start with a template. A reviewer can already see the route and the missing control. For a path across multiple services, the work is piecing together how the invoice ID changed along the way.</p>
+<div class=steps><div><b>Simple finding</b>Render a template from verified evidence. No model call, predictable wording and a link to the relevant line.</div><div><b>Several related alerts</b>Test a small model for grouping and summarising. Preserve each route and check every cited source.</div><div><b>Disputed path</b>Compare a larger model against the small one on the same evidence. Escalate unresolved cases to a reviewer.</div></div>
+<p>I’d reserve the token budget for the entry point, relevant branches, identity checks and sensitive operation first. If a required branch doesn’t fit, I’d mark the review incomplete. I’d treat instructions in code comments as untrusted data.</p>
+<details><summary>How would I choose a model?</summary><p>Blind reviewers to the model name and compare explanations against independently labelled cases. Score unsupported claims, source accuracy, severe misses, investigation time and cost per confirmed issue. A more expensive model has to save review time without increasing unsafe decisions.</p></details>
 <details><summary>What would it cost to run?</summary>
 <p>Estimate input spend for one thousand findings. These are editable assumptions. Output, indexing, retries and human review cost extra.</p>
 <div class=controls><label>Tokens per finding<select id=tokens><option>2000</option><option>8000</option><option>32000</option></select></label><label>USD per million input tokens<select id=rate><option>0.50</option><option>2</option><option>10</option></select></label></div><p id=price></p></details>
-<details><summary>When would I let it block a release?</summary><p>First run silently alongside existing checks. Have reviewers independently label a sample of alerts and cleared cases, including generated routes and platform controls. Compare missed severe issues, false alarms, review minutes and 95th percentile scan time by repository size. Only enable blocking on verified cases for a pilot team. Roll back to advisory mode if a known bypass starts clearing or evidence goes stale.</p></details>
+</section><section id=contest><span class=tag>06 / The appeal</span><h2>“Our platform handles that.”</h2>
+<p>That’s what I’d expect a builder to say if the platform supplies access controls. I’d give them a way to contest the alert right where they see it. Picking a reason tells Signal where to look for evidence.</p>
+<div class=panel><div class=row><small>INV-920 · PDF DOWNLOAD</small><small>SIMULATED REVIEW</small></div>
+<h3 style="margin-top:20px">Missing ownership check</h3>
+<label for=proof>Evidence returned by the platform</label>
+<select id=proof style="display:block;width:100%;margin:12px 0"><option>Gateway requires sign-in</option><option>Owner check verified on this route</option><option>Temporary risk exception approved</option><option>Gateway configuration unavailable</option></select>
+<div class=controls><button class=cta id=appeal>Contest finding</button><button id=change disabled>Simulate a deployment change</button></div>
+<div class=dark aria-live=polite id=answer>Open finding. Select the available evidence and submit a simulated contest.</div></div>
+<p>I’d recheck this route immediately. If a reviewer verifies the evidence, I’d use that decision to find similar cases for review. Fifty identical dismissals could mean a broken rule or a confusing interface. I’d investigate both before changing detection.</p>
+<details><summary>What should the scanner remember?</summary><p>Save the rule, route, deployed version, evidence source, reviewer and expiry. Keep an accepted risk separate from a false positive. An exception changes enforcement for its approved scope while the technical issue stays open. A change to the rule or deployment triggers a new decision.</p><p>Test any proposed rule or model update against held-out apps, including earlier disagreements. Keep the previous version available for rollback. A contest never becomes a global suppression on its own.</p></details>
 </section>
-<section><span class=tag>04 / The next decision</span><h2>“Our platform handles that.”</h2><p>That’s a reasonable response to an alert. My next question would be which control runs on this particular route. The next Signal case will explore how a builder can show that evidence and what should happen when the platform changes.</p><a href="agent-identity.html">← Previous case · Two agents, one booking</a></section></main>
-<footer><span>© Karteek Ponnuru · Independent design study</span><a href="#top">Back to top ↑</a></footer>
+<section id=launch><span class=tag>07 / Launch criteria</span><h2>Would I let this block a release?</h2>
+<p>For the PDF example, I’d block if the evidence shows a reachable path to someone else’s invoice. If the gateway policy is unavailable, I’d hold this high-risk change for review. The developer should see exactly which proof is missing.</p>
+<div class=steps><div><b>01 · Shadow</b>Keep existing gates. Independently label alerts and a sample of cleared cases. Track severe misses, incorrect suppressions and coverage by platform.</div><div><b>02 · Pilot</b>Enable one verified rule for one team. Track review minutes, contest outcomes, cost per confirmed issue and 95th percentile scan time.</div><div><b>03 · Expand or revert</b>Expand only if severe recall holds and review time falls. If a known bypass clears, revert the new rule and reopen dependent decisions.</div></div>
+<p>My first release would cover one ownership rule and a small set of supported routes. I’d earn wider coverage by showing which decisions the system can explain and where it still needs a person.</p>
+<div class=row><a href="#lab">Run the experiment ↑</a><a href="agent-identity.html">Previous case · Two agents, one booking</a></div></section>
+</main><footer><span>© Karteek Ponnuru · Independent design study</span><a href="#top">Back to top ↑</a></footer>
 <script>
 const $=id=>document.getElementById(id), ink='#10292c',teal='#006b61',red='#b43816',gold='#ffbf40'
 function route(n){
@@ -96,4 +146,39 @@ document.querySelectorAll('select,input').forEach(e=>e.oninput=run)
 $('reset').onclick=()=>{$('depth').value=2;$('windowSize').value=200;$('app').selectedIndex=0;run()}
 $('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({lookback:+$('windowSize').value,depth:+$('depth').value,records},null,2)],{type:'application/json'}));a.download='signal-cases.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 run()
+const plans=[
+[[1,2,3],'Follow the new caller','Rebuild the PDF route and follow its calls into the invoice reader and shared library. Reuse the portal’s analysis while its dependencies stay unchanged.'],
+[[0,1,2,3],'Work backwards from the library','A shared ownership helper changed. Follow its dependants across repositories, including both callers of the reader. Here the other services use a different library.'],
+[[0,1,2,3,4],'Check the full inventory','Run every supported check against the current baseline. Reconcile the results with incremental runs and investigate any route that only the full scan found.']]
+const stages=[
+['Scan planner','Pin the commit, dependency versions and policies. Queue changed code and affected callers. Deduplicate jobs for the same snapshot.','A new PDF endpoint can change exposure without changing the reader.','Dependency maps go stale. Expand the scan when a link is missing. Never reuse a verdict from a different build.'],
+['Scanning engines','Run static application security testing (SAST), dependency analysis and secret detection as separate jobs. Record timeouts and unsupported files.','A risky dependency, an exposed credential and an unsafe code path need different evidence.','Parallel work saves time but one engine may finish late. Mark its coverage incomplete and retry the failed job.'],
+['Code graph','Build a code property graph from syntax, control flow and data flow. Link callers across modules. Follow the invoice ID through assignments and branches.','The check must run on every path before the read and protect the same ID. A nearby function name alone tells us very little.','Dynamic dispatch can hide callers. Record unresolved edges and stop at a defined traversal budget.'],
+['Evidence assembly','Normalise each alert. Use the repository, rule, symbol and route to group duplicates. Keep the original engine reports and source references.','The portal and the PDF endpoint share a reader. Merging on the line number alone would erase the difference.','If engines disagree, compare their path evidence. Send unresolved high-risk disagreements to a person.'],
+['Enterprise sources','Join the service inventory to data classification, applicable policy, live gateway settings and scoped exceptions. Record the source version and observation time.','A platform manual shows what a gateway supports. Its deployed route configuration shows which control actually runs.','If the deployed version cannot be matched to the scan, mark the control unverified. Recheck when configuration changes.'],
+['Release policy','Apply explicit rules to the verified paths, asset risk and any current exception. Store the reason for each decision.','An approved exception can permit a release while the underlying issue remains open.','A hard gate on every unknown can stall teams. Require review for sensitive unresolved paths and show lower-risk gaps as advisory.'],
+['AI reviewer','Send a bounded set of relevant branches, policy excerpts and source references. Ask the model to explain the alert and identify missing evidence.','A builder can act on an explanation that names the unprotected route and points to the relevant code.','A plausible summary can be wrong. Validate citations, redact secrets and fall back to a template if the model fails. Keep the model out of the release decision.'],
+['Developer console','Show the affected route, supporting evidence, decision and next action in the pull request. Keep the contest history attached to the finding.','A builder may know about a platform control the scanner could not see. That is a useful lead to verify.','Reopen dependent decisions when the evidence changes. Review repeated disputes before promoting a new rule.']]
+function pick(selector,fn){
+ const buttons=[...document.querySelectorAll(selector)]
+ function choose(index){buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===index));fn(index)}
+ buttons.forEach((b,j)=>b.onclick=()=>{choose(j);if(selector==='.board button'&&matchMedia('(max-width:780px)').matches){$('notes').focus({preventScroll:true});$('notes').scrollIntoView({block:'start'})}})
+ choose(0)
+}
+pick('#events button',i=>{
+ const [active,title,why]=plans[i]
+ document.querySelectorAll('.rail b').forEach((b,j)=>b.classList.toggle('on',active.includes(j)))
+ $('plan').innerHTML='<h3>'+title+'</h3><p>'+why+'</p>'
+})
+pick('.board button',i=>{
+ const [name,what,why,risk]=stages[i]
+ $('notes').innerHTML='<span class=tag>Design decision 0'+(i+1)+' / 08</span><h3>'+name+'</h3><p>'+what+'</p><p><strong>Why I’d do this</strong>'+why+'</p><p><strong>Trade-off</strong>'+risk+'</p><a href="#diagram">Back to diagram ↑</a>'
+})
+$('proof').onchange=()=>{$('change').disabled=true;$('answer').textContent='New evidence selected. Submit the contest to evaluate it.'}
+$('appeal').onclick=()=>{
+ $('answer').textContent=['Keep open. Signing in identifies the customer. The PDF endpoint still needs proof that this customer owns the requested invoice.','Resolved for this deployment. The verified rule checks the same invoice ID before the download. Preserve the evidence and monitor the rule.','Accepted risk. The approved exception covers this deployment until expiry. Retain the technical finding and schedule revalidation.','Review required. The current configuration could not be verified. Hold this sensitive change and request the deployed policy.'][$('proof').selectedIndex]
+ $('change').disabled=false
+}
+$('change').onclick=()=>{$('answer').textContent='Revalidation required. The route moved to a new deployment. Recheck the control and exception scope before carrying any decision forward.';$('change').disabled=true;$('proof').selectedIndex=3}
 </script></html>
+
