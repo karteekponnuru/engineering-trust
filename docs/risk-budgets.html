@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Two agents, one refund budget | Engineering Trust 03</title>
+<style>
+*{box-sizing:border-box}body{--ink:#10292c;--sea:#006b61;--red:#b43816;--paper:#fff6df;--sun:#ffbf40;background:var(--paper);color:var(--ink);margin:auto;width:min(1120px,92%);font:18px/1.55 system-ui,sans-serif}
+a{color:var(--sea);font-weight:750;text-underline-offset:4px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:20px 0;border-bottom:3px solid}small,.tag,label{font: bold 14px/1.5 monospace;letter-spacing:.04em}.tag{color:var(--sea);text-transform:uppercase}h1,h2,h3,p{margin:0 0 18px}h1,h2,h3{line-height:1.05;letter-spacing:-.047em}h1{font-size:clamp(43px,5.3vw,73px);margin-top:16px}h2{font-size:clamp(32px,4vw,52px);margin-top:12px}h3{font-size:26px}em{color:var(--red);font-style:normal}p{max-width:68ch}.grid>*{min-width:0;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}section{padding:52px 0;border-bottom:2px solid}svg{width:100%;min-width:0;display:block}button,.cta,select{cursor:pointer;color:var(--ink);background:#fffdf5;padding:11px 15px;border:2px solid var(--ink);border-radius:6px;font:bold 16px system-ui}.cta,button[aria-pressed=true]{display:inline-block;background:var(--sun);box-shadow:3px 3px var(--ink);text-decoration:none}button:hover,.cta:hover{transform:translateY(-2px)}.panel{background:#fffdf5;border:3px solid;padding:clamp(14px,2.4vw,30px);box-shadow:6px 6px var(--ink);margin:24px 6px 18px 0}.dark{background:var(--ink);color:var(--paper);padding:24px}.dark .tag,.dark a{color:#76edcf}.dark p{margin:10px 0}.wire{stroke-dasharray:10 7;animation:flow 1.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-34}}@media(prefers-reduced-motion:reduce){.wire{animation:none}}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.controls label{display:grid;flex:1;gap:5px}.bar{display:flex;height:21px;background:#ddd;border-radius:4px;overflow:hidden;margin:6px 0}.bar i{transition:width .25s}.result{margin-top:22px}summary{cursor:pointer;font-weight:800;padding:16px 0}details{border-top:1px solid #907f63}code{font-size:.9em}input{accent-color:var(--sea);width:100%}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}.steps div{padding:17px;border-top:5px solid var(--sea);background:#fffdf5}.steps b{display:block;margin-bottom:8px}.chart{font-size:15px}.chart b{font-size:18px}.chip{background:var(--sun);color:var(--ink);padding:2px 7px}footer{border:0;font-size:15px}
+@media(max-width:780px){.grid,.steps{grid-template-columns:1fr;gap:16px}body{font-size:16px}section{padding:34px 0}header{font-size:14px}.panel{margin-top:15px}small,.tag,label{font-size:13px}.dark{padding:15px}.controls>*{flex-grow:1}select{max-width:100%}}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.diagram{text-align:center;background:#10292c;color:#fff6df;padding:24px 16px;border-radius:8px}.diagram b{display:block;background:#fff6df;color:#10292c;padding:14px;border-radius:6px}.diagram i{font-style:normal;display:block;color:#ffbf40;font-size:25px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.diagram b.ledger{background:#ffbf40}.reading{font-size:clamp(24px,3vw,40px);letter-spacing:-.04em;line-height:1.2;display:block}.meter{height:19px;display:flex;background:#c1e4d8;border-radius:5px;overflow:hidden;margin:16px 0}.meter i{transition:width .3s}.money{padding:16px;background:#fff6df;border-top:5px solid var(--sea)}.money.bad{border-color:var(--red)}#log{padding-left:25px;font-size:16px}#log li{padding:5px}button:disabled{opacity:.5;cursor:default}output{font-size:18px;display:block}label{min-width:180px}.grid>*{min-width:0}.dark code{color:#ffca61}summary{line-height:1.35}.steps div{font-size:16px}
+@media(max-width:650px){.pair.compare{grid-template-columns:1fr}.controls button{flex:1 1 135px}.panel{box-shadow:3px 3px var(--ink)}}
+</style>
+<header><a href="index.html#theme-4">← Engineering Trust</a><small>03 / KARTEEK PONNURU</small></header>
+<main>
+<section class=grid id=top><div><span class=tag>AI safety &amp; guardrails · Design study</span><h1>Two agents.<br>One <em>refund budget.</em></h1>
+<p>You own a customer support product. Each AI agent can issue a refund of up to ₹5,000 without a manager. The team has ₹6,000 left to spend today.</p><p>Two customers qualify for ₹4,000 each. Both agents check the balance at the same time. Who gets paid?</p>
+<a class=cta href="#lab">Run both requests ↓</a></div>
+<svg viewBox="0 0 480 414" role=img aria-label="Two support robots each request four thousand rupees from the same six thousand rupee balance">
+<defs><pattern id="p" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#10292c" opacity=".22"/></pattern>
+<g id="bot" stroke="#10292c" stroke-width="5"><path d="M0 -55V-80"/><circle cy="-82" r="9" fill="white"/><rect x="-52" y="29" width="104" height="70" rx="27" fill="#fff6df"/><rect x="-78" y="-56" width="156" height="116" rx="49"/><rect x="-61" y="-38" width="122" height="79" rx="32" fill="#10292c"/><path d="M-40 3Q-28 -20 -16 3 M16 3Q28 -20 40 3" stroke="#fff6df" stroke-width="8" stroke-linecap="round" fill="none"/></g></defs>
+<path fill="#ffbf40" stroke="#10292c" stroke-width="5" d="M6 26L461 6 475 387 21 407Z"/><path fill="url(#p)" d="M6 26L461 6 475 387 21 407Z"/>
+<path d="M130 180V117H350V180M240 117V97" stroke="#10292c" class=wire fill=none stroke-width="5"/>
+<rect x="132" y="38" width="216" height="61" rx="10" fill="#10292c"/>
+<use href="#bot" transform="translate(132 233) rotate(-8)" fill="#00776b"/><use href="#bot" transform="translate(350 233) rotate(8)" fill="#d94318"/>
+<g text-anchor="middle" font-size="29" font-weight="900" fill="#10292c"><text x="240" y="79" fill="#fff6df">₹6,000 left</text><text x="132" y="371">₹4,000</text><text x="350" y="371">₹4,000</text></g></svg></section>
+<section id=lab><span class=tag>01 / The product decision</span><h2>When does the balance change?</h2>
+<p>Checking the balance and paying later leaves a gap. I’d reserve the money as soon as a request is approved. That way the next agent sees what’s already committed.</p>
+<div class=panel><small>INTERACTIVE SIMULATION · NO REAL PAYMENTS</small>
+<div class=controls><label>Team balance <output id=balanceText></output><input id=balance type=range min=2000 max=15000 step=1000 value=6000></label>
+<label>Each refund <output id=amountText></output><input id=amount type=range min=1000 max=5000 step=500 value=4000></label>
+<label>Agents <output id=countText></output><input id=count type=range min=2 max=5 step=1 value=2></label></div>
+<div class="pair compare" id=comparison aria-live=polite></div>
+<div class=controls><button class=cta id=run>Run requests</button><button id=retry>Retry first request</button><button id=paid>Payment confirmed</button><button id=failed>Failure confirmed</button><button id=reset>Reset</button></div>
+<div class=dark aria-live=polite><span class=tag>Shared ledger</span><p id=state></p><ol id=log></ol></div>
+<p style="margin:15px 0 0;font-size:15px">Each agent has a different eligible refund. The first reservation gets a simulated timeout. Other reserved payments succeed. The ledger uses alphabetical order to illustrate one possible arrival order.</p></div>
+<p>When the balance runs low, I’d keep the customer’s place in the queue. A manager can review an eligible refund without asking the customer to start again. Any additional spend needs explicit authority.</p></section>
+<section id=architecture><span class=tag>02 / Proposed architecture</span><h2>Where I’d enforce the limit</h2>
+<div class=grid><div class=diagram>
+<div class=pair><b>Agent A</b><b>Agent B</b></div><i>↓</i><b>Refund service<br><small>Identity · eligibility · request ID</small></b><i>↓</i><b class=ledger>Shared ledger<br><small>Check limits + reserve + queue payment</small></b><i>↓</i><div class=pair><b>Payment worker</b><b>Review queue</b></div><i>↓</i><b>Provider status → ledger update</b></div>
+<div><h3>One place to commit funds</h3><p>The model can interpret a complaint and propose a refund. Only the refund service can commit money. It checks the user’s authority, the order’s remaining refundable value and the team’s available budget.</p>
+<p>I’d store the reservation and a payment job in the same database transaction. If two agents race, one sees the other’s reservation or retries the transaction.</p>
+<p><strong>Available = limit − confirmed spend − unresolved holds.</strong></p></div></div>
+<details><summary>Why a shared ledger instead of a budget per agent?</summary><p>Separate quotas can strand funds with idle agents. A shared balance makes better use of the pool but creates contention. I’d start with a transactional ledger per team. At higher volume I’d consider bounded regional allocations whose sum cannot exceed the global cap. Rebalancing adds operational cost.</p></details>
+<details><summary>How do retries avoid duplicate payouts?</summary><p>Give each approved refund a stable business ID. Bind it to the customer, order, amount and currency. Return the existing state for a matching retry and reject conflicting reuse. Pass the same key to a provider that supports idempotency. If the provider can’t confirm what happened, keep the hold and escalate. A local ledger alone cannot guarantee a single external payout.</p></details>
+<details><summary>What if midnight passes or the ledger goes offline?</summary><p>Keep unresolved obligations tied to their original window and count them against any outstanding exposure cap. Never release a hold just because a timer expired. During an outage, keep intake and eligibility checks available. Queue payments until the ledger recovers.</p></details></section>
+<section><span class=tag>03 / Risk and product trade-offs</span><h2>What does the budget miss?</h2>
+<p>A spending cap bounds the amount an agent can commit. It can’t tell whether the customer deserves a refund. I’d keep eligibility, fraud review and permissions independent of the limit.</p>
+<div class=steps><div><b>Small refunds at scale</b>Track counts over rolling windows. A sudden burst can merit review before the money runs out.</div><div><b>Different kinds of harm</b>Use separate limits for payouts, external messages and data exports. A single score would let spare email capacity justify more spending.</div><div><b>Customer wait time</b>Reserve capacity for urgent cases and review queue age. First come, first served is a simple demo policy with real fairness costs.</div></div></section>
+<section id=evals><span class=tag>04 / Evals and launch</span><h2>What would make me pause rollout?</h2>
+<p>I’d replay concurrent requests and delayed responses before enabling payments. Then I’d compare decisions in shadow mode against the current approval process. Shadow mode can reveal disagreements. A controlled pilot is still needed to measure actual customer wait times.</p>
+<details open><summary>Safety · Can the ledger overspend?</summary><p>Race requests from several agents, repeat the same ID, interrupt workers and deliver callbacks out of order. Check for excess commitments, duplicate payments and missing ledger entries. Any verified breach stops expansion and sends new payouts to manual review.</p></details>
+<details><summary>Recovery · Can a customer get stuck?</summary><p>Test payments that succeed after a timeout, definitive failures and outages across a day boundary. Track unresolved hold age, reconciliation time and cases needing human intervention. Assign an owner to every overdue hold.</p></details>
+<details><summary>Product · Who pays for the added control?</summary><p>Compare eligible refunds delayed, unnecessary escalations, completion rate, p95 customer wait and reviewer workload by team. Agree on operational limits before the pilot. Roll back automation if queues outgrow capacity while continuing to reconcile in-flight payments.</p></details>
+<div class=controls><button id=save>Download scenario as JSON ↓</button></div><p>Use the scenario file in a design review. It includes your limits, decisions and event history. The simulation models a possible ordering in one browser. It doesn’t run concurrent database transactions or contact a payment provider.</p></section>
+</main><footer><a href="signal.html">← 02 · AI code scanning</a><small>© Karteek Ponnuru · Independent design study</small><a href="#top">Back to top ↑</a></footer>
+<script>
+const $=id=>document.getElementById(id),rs=n=>'₹'+n.toLocaleString('en-IN')
+let b,a,n,phase,events,held,spent,k
+function init(){[b,a,n]=['balance','amount','count'].map(id=>+$(id).value);$('balanceText').textContent=rs(b);$('amountText').textContent=rs(a);$('countText').textContent=n;phase='ready';events=[];spent=held=0;k=Math.min(n,Math.floor(b/a));draw()}
+function draw(){
+ const live=phase!=='ready',naive=a<=b?a*n:0
+ $('comparison').innerHTML=[['Separate checks',naive,naive>b?rs(naive-b)+' over budget':(naive?n:0)+' approved'],['Shared reservation',spent+held,(n-k)+' queued for review']].map(([title,value,msg])=>'<div class="money '+(live&&value>b?'bad':'')+'"><small>'+title+'</small><strong class=reading>'+rs(live?value:0)+'</strong><div class=meter><i style="background:'+(value>b?'#b43816':'#006b61')+';width:'+Math.min(100,live?100*value/b:0)+'%"></i></div>'+(live?msg:'Awaiting requests')+'</div>').join('')
+ $('state').textContent=rs(spent)+' paid · '+rs(held)+' held · '+rs(b-spent-held)+' available'
+ $('log').innerHTML=events.map(x=>'<li>'+x+'</li>').join('')
+ for(const id of ['retry','paid','failed'])$(id).disabled=!held
+ $('run').disabled=live
+}
+$('run').onclick=()=>{phase=k?'pending':'queued';held=k?a:0;spent=Math.max(0,k-1)*a
+ for(let i=0;i<n;i++)events.push('Agent '+String.fromCharCode(65+i)+' · '+(i>=k?'Review required. Insufficient available funds.':i===0?'R1 reserved. Provider timed out. Keep the hold.':'Payment confirmed.'))
+ draw()}
+$('retry').onclick=()=>{if(held)events.push('R1 already exists. Return pending status without another payment.');draw()}
+function resolve(ok){if(!held)return;phase=ok?'paid':'failed';if(ok)spent+=held;held=0;events.push(ok?'R1 settled. Move held funds to paid.':'R1 failed definitively. Release the hold. Queued cases await a new decision.');draw()}
+$('paid').onclick=()=>resolve(true);$('failed').onclick=()=>resolve(false)
+$('reset').onclick=()=>{$('balance').value=6000;$('amount').value=4000;$('count').value=2;init()}
+$('save').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({currency:'INR',balance:b,amount:a,agents:n,phase,spent,held,available:b-held-spent,events},null,2)],{type:'application/json'}));link.download='refund-scenario.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)}
+for(const id of ['balance','amount','count'])$(id).oninput=init;init()
+</script></html>
